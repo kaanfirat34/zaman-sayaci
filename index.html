@@ -38,6 +38,28 @@ input,select,textarea{font:inherit;color:inherit}
 .icon-btn{width:40px;height:40px;border:0;background:transparent;border-radius:12px;display:grid;place-items:center;color:var(--text)}
 .icon-btn:hover{background:var(--surface2)}
 .icon-btn svg{width:22px;height:22px}
+/* Profil başlığı */
+.me{flex:1;min-width:0;display:flex;align-items:center;gap:11px;border:0;background:transparent;padding:2px 4px 2px 0;text-align:left;border-radius:14px}
+.me .tx{min-width:0;flex:1}
+.me b{display:block;font-size:18px;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.me small{display:block;color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.me .chev{color:var(--muted);font-size:18px;margin-left:-4px}
+.av{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:23px;overflow:hidden;
+  background:color-mix(in srgb,var(--pc) 20%,var(--surface));border:2px solid var(--pc)}
+.av img{width:100%;height:100%;object-fit:cover}
+.av.none{border:0;background:none}
+.av svg{width:100%;height:100%;display:block}
+.av.xl{width:108px;height:108px;font-size:52px;border-width:3px}
+.pf-top{display:flex;flex-direction:column;align-items:center;gap:8px;margin:4px 0 6px}
+.pf-ph{position:relative}
+.pf-ph .cam{position:absolute;right:-2px;bottom:-2px;width:36px;height:36px;border-radius:50%;border:3px solid var(--surface);background:var(--accent);color:var(--accent-fg);display:grid;place-items:center;font-size:16px}
+.pf-links{display:flex;gap:14px;font-size:13.5px}
+.pf-links button{border:0;background:none;color:var(--accent);font-weight:600;padding:4px}
+.pf-links button.dng{color:var(--danger)}
+.pf-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.pf-stats div{background:var(--surface2);border-radius:14px;padding:10px;text-align:center}
+.pf-stats b{display:block;font-size:19px}
+.pf-stats span{font-size:12px;color:var(--muted)}
 .search{display:none;margin-top:8px}
 .search.on{display:block}
 .search input{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface);outline:none}
@@ -57,9 +79,15 @@ input,select,textarea{font:inherit;color:inherit}
 .hero .s{font-size:13px;opacity:.85}
 .hero .bg{position:absolute;right:-6px;bottom:-18px;font-size:92px;opacity:.22;pointer-events:none}
 .stats{display:flex;gap:8px;margin:10px 16px 0}
-.stat{flex:1;background:var(--surface);border-radius:14px;padding:9px 10px;box-shadow:var(--shadow)}
-.stat b{display:block;font-size:18px}
-.stat span{font-size:12px;color:var(--muted)}
+.stat{flex:1;min-width:0;background:var(--surface);border-radius:14px;padding:10px;box-shadow:var(--shadow);display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:8px;row-gap:5px}
+.stat i{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:var(--ic);background:color-mix(in srgb,var(--ic) 15%,transparent)}
+.stat i svg{width:18px;height:18px}
+.stat div{display:contents}
+.stat b{font-size:20px;line-height:1}
+.stat span{grid-column:1/-1;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:root{--sil-bg:#cfcfcf;--sil-fg:#9b9b9b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sil-bg:#3a3e48;--sil-fg:#6b7080}}
+:root[data-theme="dark"]{--sil-bg:#3a3e48;--sil-fg:#6b7080}
 
 /* List */
 .list{display:grid;gap:12px;padding:14px 16px}
@@ -210,7 +238,7 @@ a.btn.pri{color:var(--accent-fg)}
 <div class="app">
   <header class="top">
     <div class="bar">
-      <h1>Zaman Sayacı</h1>
+      <button class="me" id="bMe" title="Profilim"></button>
       <button class="icon-btn" id="bSearch" title="Ara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
       <button class="icon-btn" id="bView" title="Görünüm"></button>
       <button class="icon-btn" id="bMenu" title="Menü"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
@@ -227,6 +255,7 @@ a.btn.pri{color:var(--accent-fg)}
 <div class="menu" id="menu"></div>
 <div class="toast" id="toast"><span id="toastMsg"></span><button id="toastAct"></button></div>
 <input type="file" id="fileIn" accept="application/json" hidden>
+<input type="file" id="photoIn" accept="image/*" hidden>
 
 <script>
 "use strict";
@@ -389,7 +418,7 @@ function render(){
   document.documentElement.toggleAttribute('data-theme',state.settings.theme!=='system');
   if(state.settings.theme!=='system')document.documentElement.dataset.theme=state.settings.theme;
   $('#bView').innerHTML=state.settings.view==='grid'?ICON_ROWS:ICON_GRID;
-  renderChips();renderHero();
+  renderMe();renderChips();renderHero();
   const list=$('#list'),evs=visibleEvents(),now=new Date();
   list.className='list '+state.settings.view;
   if(!evs.length){
@@ -435,9 +464,9 @@ function renderHero(){
      <div class="s">${fmtDate(c.target)}</div>
    </div>
    <div class="stats">
-     <div class="stat"><b>${act.length}</b><span>aktif sayaç</span></div>
-     <div class="stat"><b>${week}</b><span>bu hafta</span></div>
-     <div class="stat"><b>${ups}</b><span>ileri sayım</span></div>
+     <div class="stat" style="--ic:#5b5bd6"><i>${IC_TIMER}</i><div><b>${act.length}</b><span>Aktif sayaç</span></div></div>
+     <div class="stat" style="--ic:#f97316"><i>${IC_CAL}</i><div><b>${week}</b><span>Bu hafta</span></div></div>
+     <div class="stat" style="--ic:#22c55e"><i>${IC_UP}</i><div><b>${ups}</b><span>İleri sayım</span></div></div>
    </div>`;
 }
 function heroLive(c){const d=Math.floor(c.ms/D);return (d?`${nf(d)} gün `:'')+hmsStr(c.ms)}
@@ -558,7 +587,7 @@ function openCats(){
 
 /* ---------- Sheet / menü / toast ---------- */
 function openSheet(html){$('#sheet').innerHTML=html;$('#sheet').classList.add('on');$('#ov').classList.add('on');$('#sheet').scrollTop=0}
-function closeSheet(){$('#sheet').classList.remove('on');$('#ov').classList.remove('on');draft=null}
+function closeSheet(){$('#sheet').classList.remove('on');$('#ov').classList.remove('on');draft=null;pdraft=null}
 function openMenu(html,anchor){
   const m=$('#menu');m.innerHTML=html;m.classList.add('on');
   const r=anchor.getBoundingClientRect(),w=m.offsetWidth,h=m.offsetHeight;
@@ -600,6 +629,59 @@ async function shareEv(ev){
   try{if(navigator.share){await navigator.share({title:ev.title,text:txt,url:link});return}await navigator.clipboard.writeText(full);toast('Bağlantı panoya kopyalandı')}catch(e){if(e&&e.name==='AbortError')return;toast(full)}
 }
 
+/* ---------- Simgeler ---------- */
+const IC_TIMER='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg>';
+const IC_CAL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><circle cx="12" cy="15" r="1.4" fill="currentColor" stroke="none"/></svg>';
+const IC_UP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 17l6-6 4 4 7-7.5"/><path d="M15 7.5h5.5V13"/></svg>';
+const SILHOUETTE='<svg viewBox="0 0 100 100"><defs><clipPath id="silc"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#silc)"><rect width="100" height="100" fill="var(--sil-bg)"/><circle cx="50" cy="40" r="19" fill="var(--sil-fg)"/><ellipse cx="50" cy="96" rx="32" ry="30" fill="var(--sil-fg)"/></g></svg>';
+
+/* ---------- Profil ---------- */
+const AVATARS=['🙂','😎','🤓','🥳','😺','🐻','🦊','🐼','🐸','🦁','🐧','🦄','🌻','⚡','🚀','🎧'];
+const profile=()=>Object.assign({name:'',emoji:'🙂',color:COLORS[0],bio:'',photo:''},state.profile||{});
+function avatarHtml(p,cls=''){
+  if(!p.photo)return `<span class="av none ${cls}">${SILHOUETTE}</span>`;
+  return `<span class="av ${cls}" style="--pc:${p.color}"><img src="${p.photo}" alt=""></span>`;
+}
+function renderMe(){
+  const p=profile(),act=state.events.filter(e=>!e.archived).length;
+  $('#bMe').innerHTML=p.name.trim()
+    ?`${avatarHtml(p)}<span class="tx"><b>Merhaba, ${esc(p.name.trim())} 👋</b><small>${p.bio?esc(p.bio):`${act} aktif sayaç`}</small></span>`
+    :`${avatarHtml(p)}<span class="tx"><b>Profilini oluştur</b><small>Ad ve fotoğraf ekle</small></span><span class="chev">›</span>`;
+}
+let pdraft=null;
+function openProfile(){pdraft=profile();drawProfile()}
+function drawProfile(){
+  const p=pdraft,act=state.events.filter(e=>!e.archived);
+  openSheet(`<div class="grab"></div>
+    <div class="sh-h"><h2>Profilim</h2></div>
+    <div class="pf-top">
+      <div class="pf-ph">${avatarHtml(p,'xl')}<button class="cam" id="pPhoto" title="Fotoğraf seç">📷</button></div>
+      <div class="pf-links"><button id="pPhoto2">${p.photo?'Fotoğrafı değiştir':'Fotoğraf ekle'}</button>${p.photo?'<button class="dng" id="pRemove">Kaldır</button>':''}</div>
+    </div>
+    <div class="fld"><label for="pName">Adın</label><input class="inp" id="pName" maxlength="24" placeholder="Örn. Kaan" value="${esc(p.name)}"></div>
+    <div class="fld"><label for="pBio">Hakkımda</label><input class="inp" id="pBio" maxlength="60" placeholder="Örn. Tatile geri sayıyorum ✈️" value="${esc(p.bio)}"></div>
+    <div class="fld"><label>Paylaşım simgesi</label><div class="emojis">${AVATARS.map(e=>`<button data-pemoji="${e}" class="${e===p.emoji?'on':''}">${e}</button>`).join('')}</div>
+      <div class="hint">Paylaştığın sayaçlarda adının yanında bu simge görünür.</div></div>
+    <div class="fld"><label>Çerçeve rengi</label><div class="swatches">${COLORS.map(c=>`<button class="sw ${c===p.color?'on':''}" style="--c:${c}" data-pcolor="${c}" title="${c}"></button>`).join('')}</div></div>
+    <div class="pf-stats">
+      <div><b>${act.length}</b><span>aktif sayaç</span></div>
+      <div><b>${act.filter(e=>e.sharedBy).length}</b><span>arkadaştan gelen</span></div>
+      <div><b>${act.filter(e=>e.mode==='up').length}</b><span>ileri sayım</span></div>
+    </div>
+    <div class="hint" style="margin-top:12px">🔒 Bilgilerin yalnızca bu cihazda saklanır. Paylaştığın sayaçlarda adın ve simgen görünür; fotoğrafın gönderilmez.</div>
+    <div class="btns"><button class="btn" data-act="close">Vazgeç</button><button class="btn pri" id="pSave">Kaydet</button></div>`);
+}
+function readProfile(){if(!pdraft)return;pdraft.name=$('#pName').value;pdraft.bio=$('#pBio').value}
+async function pickPhoto(file){
+  try{
+    const img=await createImageBitmap(file),S=256,k=Math.min(img.width,img.height);
+    const cv=document.createElement('canvas');cv.width=cv.height=S;
+    cv.getContext('2d').drawImage(img,(img.width-k)/2,(img.height-k)/2,k,k,0,0,S,S);
+    readProfile();pdraft.photo=cv.toDataURL('image/jpeg',.85);drawProfile();
+  }catch(e){toast('Fotoğraf okunamadı')}
+}
+$('#photoIn').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f&&pdraft)pickPhoto(f)};
+
 /* ---------- Bağlantıyla paylaşım (Android uygulamasıyla aynı biçim) ---------- */
 const SHARE_BASE='https://kaanfirat34.github.io/zaman-sayaci/';
 const APP_PKG='io.github.kaanfirat34.zamansayaci';
@@ -608,6 +690,7 @@ function encodeShare(ev){
   const o={v:1,t:ev.title,m:ev.mode,d:ev.date,c:ev.color,e:ev.emoji};
   if(ev.repeat&&ev.repeat!=='none')o.r=ev.repeat;
   if(ev.format&&ev.format!=='smart')o.f=ev.format;
+  const pr=profile();if(pr.name.trim())o.by={n:pr.name.trim(),e:pr.emoji,c:pr.color};
   return b64u(new TextEncoder().encode(JSON.stringify(o)));
 }
 function decodeShare(p){
@@ -666,6 +749,7 @@ function mainMenu(anchor){
     <button data-theme="system">${ck(s.theme,'system')} Sistem</button>
     <button data-theme="light">${ck(s.theme,'light')} Açık</button>
     <button data-theme="dark">${ck(s.theme,'dark')} Koyu</button><hr>
+    <button data-m="profile">👤 Profilim</button>
     <button data-m="cats">🏷️ Kategorileri yönet</button>
     <button data-m="notify">🔔 Bildirim izni</button>
     <button data-m="export">💾 Yedeği dışa aktar</button>
@@ -703,7 +787,7 @@ document.addEventListener('click',e=>{
   if(d.f){state.settings.filter=d.f;save();render();return}
   if(d.sort){state.settings.sort=d.sort;save();closeMenu();render();return}
   if(d.theme){state.settings.theme=d.theme;save();closeMenu();render();return}
-  if(d.m){closeMenu();({cats:openCats,notify:askNotify,export:exportData,import:()=>$('#fileIn').click(),
+  if(d.m){closeMenu();({profile:openProfile,cats:openCats,notify:askNotify,export:exportData,import:()=>$('#fileIn').click(),
     reset:()=>{if(confirm('Tüm sayaçlar silinip örnek veriler yüklenecek. Emin misin?')){state=seed();save();render();toast('Sıfırlandı')}}})[d.m]();return}
   if(d.open){openDetail(d.open);return}
   if(t.classList.contains('card')){openDetail(d.id);return}
@@ -724,6 +808,15 @@ document.addEventListener('click',e=>{
   if(t.id==='fSave'){saveEditor();return}
   if(d.delcat){const c=catOf(d.delcat);if(confirm(`“${c.name}” kategorisi silinsin mi? Sayaçlar silinmez, kategorisiz olur.`)){state.cats=state.cats.filter(x=>x.id!==d.delcat);
     state.events.forEach(e=>{if(e.category===d.delcat)e.category=''});if(state.settings.filter===d.delcat)state.settings.filter='all';save();render();openCats()}return}
+  if(t.id==='bMe'){openProfile();return}
+  if(pdraft){
+    if(t.id==='pPhoto'||t.id==='pPhoto2'){$('#photoIn').click();return}
+    if(t.id==='pRemove'){readProfile();pdraft.photo='';drawProfile();return}
+    if(d.pemoji){readProfile();pdraft.emoji=d.pemoji;drawProfile();return}
+    if(d.pcolor){readProfile();pdraft.color=d.pcolor;drawProfile();return}
+    if(t.id==='pSave'){readProfile();pdraft.name=pdraft.name.trim();pdraft.bio=pdraft.bio.trim();state.profile=pdraft;
+      save();closeSheet();render();toast(state.profile.name?'Profil kaydedildi':'Profil temizlendi');return}
+  }
   if(t.id==='shAdd'&&incoming){const ev=incoming.ev;incoming=null;state.events.push(ev);state.settings.filter='all';save();clearShareHash();render();openDetail(ev.id);toast(`“${ev.title}” listene eklendi 🎉`);confetti();return}
   if(t.id==='shNo'){incoming=null;clearShareHash();closeSheet();return}
   if(t.id==='cAdd'){const n=$('#cName').value.trim();if(!n){toast('Kategori adı gir');return}state.cats.push({id:uid(),name:n,e:$('#cEmoji').value.trim()||'📁'});save();render();openCats();return}
