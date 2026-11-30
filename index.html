@@ -243,7 +243,7 @@ a.btn.pri{color:var(--accent-fg)}
       <button class="icon-btn" id="bView" title="Görünüm"></button>
       <button class="icon-btn" id="bMenu" title="Menü"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
     </div>
-    <div class="search" id="searchBox"><input id="q" placeholder="Etkinlik ara…" autocomplete="off"></div>
+    <div class="search" id="searchBox"><input id="q" placeholder="" autocomplete="off"></div>
     <div class="chips" id="chips"></div>
   </header>
   <div id="heroWrap"></div>
@@ -264,26 +264,68 @@ const STORE='zaman-sayaci-v1';
 const D=864e5;
 const COLORS=['#5b5bd6','#0ea5e9','#14b8a6','#22c55e','#eab308','#f97316','#ef4444','#ec4899','#a855f7','#64748b'];
 const EMOJIS=['⏳','🎂','🎄','✈️','🏖️','💍','❤️','🎓','📚','💼','🏠','👶','🚭','💪','🏃','🧘','🍷','🎮','🎉','🎁','⚽','🎵','🌙','☀️','🚗','🏆','💊','🙏','📅','⭐','🐶','🌱'];
-const FORMATS={smart:'Akıllı',dhms:'Gün + saat',days:'Sadece gün',wd:'Hafta + gün',ymd:'Yıl / ay / gün',hours:'Toplam saat',min:'Toplam dakika',sec:'Toplam saniye'};
-const REPEATS={none:'Tekrar yok',daily:'Her gün',weekly:'Her hafta',monthly:'Her ay',yearly:'Her yıl'};
-const REMINDERS=[[0,'Olay anında'],[10,'10 dk önce'],[60,'1 saat önce'],[1440,'1 gün önce'],[10080,'1 hafta önce']];
+/* ---------- Dil ---------- */
+const I18N={"tr":{"cancel":"Vazgeç","save":"Kaydet","delete":"Sil","close":"Kapat","add":"Ekle","edit":"Düzenle","undo":"Geri al","share":"Paylaş","remove":"Kaldır","change":"Değiştir","optional":"İsteğe bağlı","uDay":"g","uWeek":"hf","uYear":"y","uMonth":"a","unitDays":"Gün","unitHms":"saat : dk : sn","unitHours":"saat","unitMinutes":"dakika","unitSeconds":"saniye","completed":"Tamamlandı","startsOn":"Başlangıç","startedOn":"Başladı","shareLeft":"kaldı","sharePassed":"geçti","shareDone":"tamamlandı","createProfile":"Profilini oluştur","createProfileHint":"Ad ve fotoğraf ekle","search":"Ara","searchHint":"Sayaç ara…","listView":"Liste görünümü","gridView":"Izgara görünümü","menu":"Menü","newCountdown":"Yeni sayaç","pinned":"Üste sabitlendi","unpinned":"Sabit kaldırıldı","duplicated":"Kopyalandı","copySuffix":" (kopya)","archived":"Arşivlendi","unarchived":"Arşivden çıkarıldı","savedMsg":"Kaydedildi","createdMsg":"Sayaç oluşturuldu 🎉","exactHint":"Dakikası dakikasına hatırlatma için menüden izni açabilirsin","profileSaved":"Profil kaydedildi","profileCleared":"Profil temizlendi","resetTitle":"Örnek verilere sıfırla","resetText":"Tüm sayaçların silinip örnek sayaçlar yüklenecek. Bu işlem geri alınamaz.","resetBtn":"Sıfırla","sortHeader":"SIRALA","themeHeader":"TEMA","menuLanguage":"🌐  Dil","menuProfile":"👤  Profilim","menuCats":"🏷️  Kategorileri yönet","menuNotif":"🔔  Bildirim izni","menuExact":"⏰  Tam zamanlı hatırlatma izni","menuExport":"💾  Yedeği dışa aktar","menuImport":"📂  Yedeği içe aktar","menuReset":"↺  Örnek verilere sıfırla","languageTitle":"Dil","systemLanguage":"Telefonun dili","chipAll":"Tümü","chipPinned":"📌 Sabit","chipDown":"⏳ Geri","chipUp":"⏱ İleri","chipArchive":"🗄️ Arşiv","nextUp":"SIRADAKİ","statActive":"Aktif sayaç","statWeek":"Bu hafta","statUp":"İleri sayım","emptyArchiveTitle":"Arşiv boş","emptyFirstTitle":"İlk sayacını oluştur","emptyFilterTitle":"Burada bir şey yok","emptyArchiveText":"Arşivlediğin sayaçlar burada görünür.","emptyFirstText":"Doğum günü, tatil, sınav… ya da bir alışkanlığı bıraktığın günden beri geçen süre.","emptyFilterText":"Filtreyi ya da aramayı değiştirmeyi dene.","createBtn":"Sayaç oluştur","options":"Seçenekler","cmEdit":"✏️  Düzenle","cmPin":"📌  Üste sabitle","cmUnpin":"📌  Sabiti kaldır","cmDup":"📄  Çoğalt","cmShare":"📤  Paylaş","cmArchive":"🗄️  Arşivle","cmUnarchive":"🗄️  Arşivden çıkar","cmDelete":"🗑️  Sil","catsTitle":"Kategoriler","noCats":"Henüz kategori yok","newCat":"Yeni kategori","sinceTarget":" (hedef tarihten beri)","totWeeks":"Toplam hafta","totDays":"Toplam gün","totHours":"Toplam saat","totMinutes":"Toplam dakika","totSeconds":"Toplam saniye","progress":"İlerleme","milestones":"Kilometre taşları","note":"Not","pin":"Sabitle","unpin":"Sabiti kaldır","archive":"Arşivle","unarchive":"Arşivden çık","editorNew":"Yeni sayaç","editorEdit":"Sayacı düzenle","quickTemplate":"Hızlı şablon","titleLabel":"Başlık","titlePh":"Örn. Antalya tatili","titleErr":"Lütfen bir başlık gir","typeLabel":"Sayaç türü","dateLabelUp":"Başlangıç tarihi ve saati","dateLabelDown":"Hedef tarih ve saat","preview":"Önizleme","datePassed":"Tarih geçti","repeatLabel":"Tekrar","formatLabel":"Gösterim biçimi","colorLabel":"Renk","iconLabel":"Simge","categoryLabel":"Kategori","uncategorized":"Kategorisiz","remindersLabel":"Hatırlatıcılar","remindersHelp":"Uygulama kapalıyken de bildirim gelir. Tekrarlayan sayaçlarda her dönem yeniden kurulur.","pinToggle":"📌 Üste sabitle","shareTitle":"Arkadaşınla paylaş","shareIntro":"Arkadaşın bağlantıya dokununca sayaç kendi listesine eklenebilir. Uygulaması yoksa sayacı tarayıcıda görür.","sender":"Gönderen","addYourName":"Adını ekle","addNameHint":"Arkadaşın sayacın kimden geldiğini görsün","shareNote":"Notu da paylaş","noteHidden":"Notlar varsayılan olarak gizli kalır","qrHint":"Arkadaşın telefonunun kamerasıyla okutabilir","sendLink":"📨  Bağlantıyı gönder","qrShow":"🔳  QR kod","qrHide":"QR kodu gizle","copyLink":"🔗  Kopyala","textOnly":"Bağlantısız, yalnızca metin olarak paylaş","linkCopied":"Bağlantı kopyalandı","receivedAnon":"Sana bir sayaç paylaşıldı","alreadyHave":"Bu sayaç zaten listende var.","addAnyway":"Yine de ekle","addToList":"Listeme ekle","profileTitle":"Profilim","addPhoto":"Fotoğraf ekle","changePhoto":"Fotoğrafı değiştir","photoFail":"Fotoğraf okunamadı","nameLabel":"Adın","namePh":"Örn. Kaan","bioLabel":"Hakkımda","bioPh":"Örn. Tatile geri sayıyorum ✈️","shareIcon":"Paylaşım simgesi","shareIconHint":"Paylaştığın sayaçlarda adının yanında bu simge görünür.","frameColor":"Çerçeve rengi","fromFriends":"Arkadaştan","privacy":"🔒 Bilgilerin yalnızca bu telefonda saklanır. Paylaştığın sayaçlarda adın ve simgen görünür; fotoğrafın gönderilmez.","backupSaved":"Yedek kaydedildi","backupFail":"Yedek kaydedilemedi","invalidBackup":"Geçersiz yedek dosyası","notifDenied":"Bildirim izni verilmedi; hatırlatıcılar görünmeyecek","notifOn":"Bildirimler açık","importTitle":"Yedeği içe aktar","importBtn":"İçe aktar","backupLoaded":"Yedek yüklendi","linkFail":"Bu bağlantı açılamadı","notifNow":"Zamanı geldi! 🎉","widgetEmpty":"Henüz sayaç yok — eklemek için dokun","appName":"Zaman Sayacı","seedNote":"Sunum dosyasını da hazırla.","modes":["Geri sayım","İleri sayım","Otomatik"],"repeats":["Tekrar yok","Her gün","Her hafta","Her ay","Her yıl"],"fmts":["Akıllı","Gün + saat","Sadece gün","Hafta + gün","Yıl / ay / gün","Toplam saat","Toplam dakika","Toplam saniye"],"sorts":["En yakın tarih","Ada göre","En yeni eklenen"],"themes":["Sistem","Açık","Koyu"],"reminderOpts":["Olay anında","10 dk önce","1 saat önce","1 gün önce","1 hafta önce"],"dirLabels":["⏳ kaldı","⏱ geçti","⌛ başlamasına","✓ tamamlandı"],"dirShort":["kaldı","geçti","kala","bitti"],"breakdown":["Yıl","Ay","Gün","Saat","Dakika","Saniye"],"modeHelp":["Hedef tarihe ne kadar kaldığını gösterir.","Başlangıçtan beri geçen süreyi sayar (alışkanlık, ilişki, ayıklık…). Kilometre taşları kazanırsın.","Hedefe kadar geri sayar, tarih geçince otomatik olarak ileri saymaya başlar."],"quickUp":["Şimdi","Dün","1 hafta önce","1 ay önce"],"quickDown":["Yarın","1 hafta","1 ay","100 gün","1 yıl"],"templates":["Doğum günü","Yılbaşı","Tatil","Yıldönümü","Sigarasız günler","Spor serisi","Sınav"],"seedCats":["Kişisel","İş","Tatil","Doğum günü","Sağlık"],"seedEvents":["Yılbaşı","Proje teslimi","Yaz tatili","Sigarasız günler","Annemin doğum günü","Evlilik yıldönümü"],"view":"Görünüm","pickDate":"Bir tarih seç","dateErr":"Lütfen bir tarih seç","webRemHelp":"Uygulama açıkken tarayıcı bildirimi gönderilir; Android uygulamasında arka planda çalışır.","catPh":"Örn. Okul","catErr":"Kategori adı gir","noNotif":"Bu tarayıcı bildirimleri desteklemiyor","notifAlready":"Bildirimler zaten açık","notifBlocked":"Bildirimler tarayıcı ayarlarından engellenmiş","backupDownloaded":"Yedek indirildi","resetDone":"Sıfırlandı","linkCopiedClip":"Bağlantı panoya kopyalandı","pickPhoto":"Fotoğraf seç","openInApp":"📱 Uygulamada aç","addHere":"Bu tarayıcıda listeme ekle","addHereAnyway":"Yine de bu tarayıcıda listeme ekle","reminder":"Hatırlatıcı","dateTime":"Tarih ve saat","native":"Türkçe"},"en":{"cancel":"Cancel","save":"Save","delete":"Delete","close":"Close","add":"Add","edit":"Edit","undo":"Undo","share":"Share","remove":"Remove","change":"Change","optional":"Optional","uDay":"d","uWeek":"w","uYear":"y","uMonth":"mo","unitDays":"Days","unitHms":"hr : min : sec","unitHours":"hours","unitMinutes":"minutes","unitSeconds":"seconds","completed":"Completed","startsOn":"Starts","startedOn":"Started","shareLeft":"left","sharePassed":"passed","shareDone":"completed","createProfile":"Create your profile","createProfileHint":"Add a name and photo","search":"Search","searchHint":"Search countdowns…","listView":"List view","gridView":"Grid view","menu":"Menu","newCountdown":"New countdown","pinned":"Pinned to top","unpinned":"Unpinned","duplicated":"Duplicated","copySuffix":" (copy)","archived":"Archived","unarchived":"Removed from archive","savedMsg":"Saved","createdMsg":"Countdown created 🎉","exactHint":"For to-the-minute reminders, enable the permission in the menu","profileSaved":"Profile saved","profileCleared":"Profile cleared","resetTitle":"Reset to sample data","resetText":"All your countdowns will be deleted and sample ones loaded. This can't be undone.","resetBtn":"Reset","sortHeader":"SORT","themeHeader":"THEME","menuLanguage":"🌐  Language","menuProfile":"👤  My profile","menuCats":"🏷️  Manage categories","menuNotif":"🔔  Notification permission","menuExact":"⏰  Exact reminder permission","menuExport":"💾  Export backup","menuImport":"📂  Import backup","menuReset":"↺  Reset to sample data","languageTitle":"Language","systemLanguage":"Phone language","chipAll":"All","chipPinned":"📌 Pinned","chipDown":"⏳ Down","chipUp":"⏱ Up","chipArchive":"🗄️ Archive","nextUp":"UP NEXT","statActive":"Active","statWeek":"This week","statUp":"Counting up","emptyArchiveTitle":"Archive is empty","emptyFirstTitle":"Create your first countdown","emptyFilterTitle":"Nothing here","emptyArchiveText":"Countdowns you archive appear here.","emptyFirstText":"A birthday, a trip, an exam… or the time since you quit a habit.","emptyFilterText":"Try changing the filter or search.","createBtn":"Create countdown","options":"Options","cmEdit":"✏️  Edit","cmPin":"📌  Pin to top","cmUnpin":"📌  Unpin","cmDup":"📄  Duplicate","cmShare":"📤  Share","cmArchive":"🗄️  Archive","cmUnarchive":"🗄️  Unarchive","cmDelete":"🗑️  Delete","catsTitle":"Categories","noCats":"No categories yet","newCat":"New category","sinceTarget":" (since the target date)","totWeeks":"Total weeks","totDays":"Total days","totHours":"Total hours","totMinutes":"Total minutes","totSeconds":"Total seconds","progress":"Progress","milestones":"Milestones","note":"Note","pin":"Pin","unpin":"Unpin","archive":"Archive","unarchive":"Unarchive","editorNew":"New countdown","editorEdit":"Edit countdown","quickTemplate":"Quick template","titleLabel":"Title","titlePh":"e.g. Summer holiday","titleErr":"Please enter a title","typeLabel":"Type","dateLabelUp":"Start date and time","dateLabelDown":"Target date and time","preview":"Preview","datePassed":"Date has passed","repeatLabel":"Repeat","formatLabel":"Display format","colorLabel":"Color","iconLabel":"Icon","categoryLabel":"Category","uncategorized":"No category","remindersLabel":"Reminders","remindersHelp":"Notifications arrive even when the app is closed. For repeating countdowns they're set again each time.","pinToggle":"📌 Pin to top","shareTitle":"Share with a friend","shareIntro":"When your friend taps the link, they can add the countdown to their own list. Without the app, they see it in the browser.","sender":"From","addYourName":"Add your name","addNameHint":"So your friend knows who sent it","shareNote":"Include the note","noteHidden":"Notes stay private by default","qrHint":"Your friend can scan it with their phone camera","sendLink":"📨  Send link","qrShow":"🔳  QR code","qrHide":"Hide QR code","copyLink":"🔗  Copy","textOnly":"Share as plain text, without a link","linkCopied":"Link copied","receivedAnon":"A countdown was shared with you","alreadyHave":"This countdown is already in your list.","addAnyway":"Add anyway","addToList":"Add to my list","profileTitle":"My profile","addPhoto":"Add photo","changePhoto":"Change photo","photoFail":"Couldn't read the photo","nameLabel":"Your name","namePh":"e.g. Alex","bioLabel":"About me","bioPh":"e.g. Counting down to my holiday ✈️","shareIcon":"Sharing icon","shareIconHint":"This icon appears next to your name on countdowns you share.","frameColor":"Frame color","fromFriends":"From friends","privacy":"🔒 Your details are stored only on this phone. Countdowns you share show your name and icon; your photo is never sent.","backupSaved":"Backup saved","backupFail":"Couldn't save the backup","invalidBackup":"Invalid backup file","notifDenied":"Notification permission denied; reminders won't appear","notifOn":"Notifications are on","importTitle":"Import backup","importBtn":"Import","backupLoaded":"Backup loaded","linkFail":"This link couldn't be opened","notifNow":"It's time! 🎉","widgetEmpty":"No countdowns yet — tap to add one","appName":"Time Counter","seedNote":"Prepare the presentation too.","modes":["Countdown","Count up","Automatic"],"repeats":["No repeat","Daily","Weekly","Monthly","Yearly"],"fmts":["Smart","Days + time","Days only","Weeks + days","Years / months / days","Total hours","Total minutes","Total seconds"],"sorts":["Soonest date","By name","Recently added"],"themes":["System","Light","Dark"],"reminderOpts":["At event time","10 min before","1 hour before","1 day before","1 week before"],"dirLabels":["⏳ left","⏱ passed","⌛ until start","✓ completed"],"dirShort":["left","passed","to go","done"],"breakdown":["Years","Months","Days","Hours","Minutes","Seconds"],"modeHelp":["Shows how much time is left until the target date.","Counts the time since a start date (habits, relationships, sobriety…). You earn milestones.","Counts down to the target, then automatically starts counting up once the date passes."],"quickUp":["Now","Yesterday","1 week ago","1 month ago"],"quickDown":["Tomorrow","1 week","1 month","100 days","1 year"],"templates":["Birthday","New Year","Holiday","Anniversary","Smoke-free days","Workout streak","Exam"],"seedCats":["Personal","Work","Holiday","Birthday","Health"],"seedEvents":["New Year","Project deadline","Summer holiday","Smoke-free days","Mom's birthday","Wedding anniversary"],"view":"View","pickDate":"Pick a date","dateErr":"Please pick a date","webRemHelp":"Browser notifications are sent while the page is open; the Android app works in the background.","catPh":"e.g. School","catErr":"Enter a category name","noNotif":"This browser doesn't support notifications","notifAlready":"Notifications are already on","notifBlocked":"Notifications are blocked in browser settings","backupDownloaded":"Backup downloaded","resetDone":"Reset done","linkCopiedClip":"Link copied to clipboard","pickPhoto":"Choose photo","openInApp":"📱 Open in the app","addHere":"Add to my list in this browser","addHereAnyway":"Add to this browser anyway","reminder":"Reminder","dateTime":"Date and time","native":"English"},"de":{"cancel":"Abbrechen","save":"Speichern","delete":"Löschen","close":"Schließen","add":"Hinzufügen","edit":"Bearbeiten","undo":"Rückgängig","share":"Teilen","remove":"Entfernen","change":"Ändern","optional":"Optional","uDay":"T","uWeek":"W","uYear":"J","uMonth":"M","unitDays":"Tage","unitHms":"Std : Min : Sek","unitHours":"Stunden","unitMinutes":"Minuten","unitSeconds":"Sekunden","completed":"Abgeschlossen","startsOn":"Beginnt","startedOn":"Begonnen","shareLeft":"übrig","sharePassed":"vergangen","shareDone":"abgeschlossen","createProfile":"Profil erstellen","createProfileHint":"Name und Foto hinzufügen","search":"Suchen","searchHint":"Zähler suchen…","listView":"Listenansicht","gridView":"Rasteransicht","menu":"Menü","newCountdown":"Neuer Zähler","pinned":"Oben angeheftet","unpinned":"Losgelöst","duplicated":"Dupliziert","copySuffix":" (Kopie)","archived":"Archiviert","unarchived":"Aus dem Archiv geholt","savedMsg":"Gespeichert","createdMsg":"Zähler erstellt 🎉","exactHint":"Für minutengenaue Erinnerungen die Berechtigung im Menü aktivieren","profileSaved":"Profil gespeichert","profileCleared":"Profil gelöscht","resetTitle":"Auf Beispieldaten zurücksetzen","resetText":"Alle Zähler werden gelöscht und Beispielzähler geladen. Das kann nicht rückgängig gemacht werden.","resetBtn":"Zurücksetzen","sortHeader":"SORTIEREN","themeHeader":"DESIGN","menuLanguage":"🌐  Sprache","menuProfile":"👤  Mein Profil","menuCats":"🏷️  Kategorien verwalten","menuNotif":"🔔  Benachrichtigungen erlauben","menuExact":"⏰  Exakte Erinnerungen erlauben","menuExport":"💾  Backup exportieren","menuImport":"📂  Backup importieren","menuReset":"↺  Auf Beispieldaten zurücksetzen","languageTitle":"Sprache","systemLanguage":"Telefonsprache","chipAll":"Alle","chipPinned":"📌 Angeheftet","chipDown":"⏳ Runter","chipUp":"⏱ Hoch","chipArchive":"🗄️ Archiv","nextUp":"ALS NÄCHSTES","statActive":"Aktiv","statWeek":"Diese Woche","statUp":"Hochzählen","emptyArchiveTitle":"Archiv ist leer","emptyFirstTitle":"Erstelle deinen ersten Zähler","emptyFilterTitle":"Hier ist nichts","emptyArchiveText":"Archivierte Zähler erscheinen hier.","emptyFirstText":"Ein Geburtstag, eine Reise, eine Prüfung… oder die Zeit, seit du eine Gewohnheit aufgegeben hast.","emptyFilterText":"Versuche einen anderen Filter oder eine andere Suche.","createBtn":"Zähler erstellen","options":"Optionen","cmEdit":"✏️  Bearbeiten","cmPin":"📌  Oben anheften","cmUnpin":"📌  Loslösen","cmDup":"📄  Duplizieren","cmShare":"📤  Teilen","cmArchive":"🗄️  Archivieren","cmUnarchive":"🗄️  Aus Archiv holen","cmDelete":"🗑️  Löschen","catsTitle":"Kategorien","noCats":"Noch keine Kategorien","newCat":"Neue Kategorie","sinceTarget":" (seit dem Zieldatum)","totWeeks":"Wochen gesamt","totDays":"Tage gesamt","totHours":"Stunden gesamt","totMinutes":"Minuten gesamt","totSeconds":"Sekunden gesamt","progress":"Fortschritt","milestones":"Meilensteine","note":"Notiz","pin":"Anheften","unpin":"Loslösen","archive":"Archivieren","unarchive":"Zurückholen","editorNew":"Neuer Zähler","editorEdit":"Zähler bearbeiten","quickTemplate":"Schnellvorlage","titleLabel":"Titel","titlePh":"z. B. Sommerurlaub","titleErr":"Bitte einen Titel eingeben","typeLabel":"Art","dateLabelUp":"Startdatum und -zeit","dateLabelDown":"Zieldatum und -zeit","preview":"Vorschau","datePassed":"Datum ist vorbei","repeatLabel":"Wiederholen","formatLabel":"Anzeigeformat","colorLabel":"Farbe","iconLabel":"Symbol","categoryLabel":"Kategorie","uncategorized":"Ohne Kategorie","remindersLabel":"Erinnerungen","remindersHelp":"Benachrichtigungen kommen auch bei geschlossener App. Bei Wiederholungen werden sie jedes Mal neu gestellt.","pinToggle":"📌 Oben anheften","shareTitle":"Mit Freunden teilen","shareIntro":"Tippt dein Freund auf den Link, kann er den Zähler zu seiner Liste hinzufügen. Ohne App sieht er ihn im Browser.","sender":"Von","addYourName":"Namen hinzufügen","addNameHint":"Damit dein Freund sieht, von wem er kommt","shareNote":"Notiz mitsenden","noteHidden":"Notizen bleiben standardmäßig privat","qrHint":"Dein Freund kann ihn mit der Handykamera scannen","sendLink":"📨  Link senden","qrShow":"🔳  QR-Code","qrHide":"QR-Code ausblenden","copyLink":"🔗  Kopieren","textOnly":"Nur als Text ohne Link teilen","linkCopied":"Link kopiert","receivedAnon":"Ein Zähler wurde mit dir geteilt","alreadyHave":"Dieser Zähler ist bereits in deiner Liste.","addAnyway":"Trotzdem hinzufügen","addToList":"Zu meiner Liste","profileTitle":"Mein Profil","addPhoto":"Foto hinzufügen","changePhoto":"Foto ändern","photoFail":"Foto konnte nicht gelesen werden","nameLabel":"Dein Name","namePh":"z. B. Lena","bioLabel":"Über mich","bioPh":"z. B. Ich zähle bis zum Urlaub ✈️","shareIcon":"Teilen-Symbol","shareIconHint":"Dieses Symbol erscheint neben deinem Namen bei geteilten Zählern.","frameColor":"Rahmenfarbe","fromFriends":"Von Freunden","privacy":"🔒 Deine Daten bleiben nur auf diesem Telefon. Geteilte Zähler zeigen Namen und Symbol; dein Foto wird nie gesendet.","backupSaved":"Backup gespeichert","backupFail":"Backup konnte nicht gespeichert werden","invalidBackup":"Ungültige Backup-Datei","notifDenied":"Benachrichtigungen nicht erlaubt; Erinnerungen werden nicht angezeigt","notifOn":"Benachrichtigungen sind an","importTitle":"Backup importieren","importBtn":"Importieren","backupLoaded":"Backup geladen","linkFail":"Dieser Link konnte nicht geöffnet werden","notifNow":"Es ist so weit! 🎉","widgetEmpty":"Noch keine Zähler — zum Hinzufügen tippen","appName":"Zeitzähler","seedNote":"Auch die Präsentation vorbereiten.","modes":["Countdown","Hochzählen","Automatisch"],"repeats":["Keine Wiederholung","Täglich","Wöchentlich","Monatlich","Jährlich"],"fmts":["Intelligent","Tage + Uhrzeit","Nur Tage","Wochen + Tage","Jahre / Monate / Tage","Stunden gesamt","Minuten gesamt","Sekunden gesamt"],"sorts":["Nächstes Datum","Nach Name","Zuletzt hinzugefügt"],"themes":["System","Hell","Dunkel"],"reminderOpts":["Zum Zeitpunkt","10 Min. vorher","1 Std. vorher","1 Tag vorher","1 Woche vorher"],"dirLabels":["⏳ übrig","⏱ vergangen","⌛ bis zum Start","✓ abgeschlossen"],"dirShort":["übrig","vorbei","bis Start","fertig"],"breakdown":["Jahre","Monate","Tage","Std.","Min.","Sek."],"modeHelp":["Zeigt, wie viel Zeit bis zum Zieldatum bleibt.","Zählt die Zeit seit einem Startdatum (Gewohnheiten, Beziehung, Abstinenz…). Du sammelst Meilensteine.","Zählt bis zum Ziel herunter und nach Ablauf automatisch hoch."],"quickUp":["Jetzt","Gestern","Vor 1 Woche","Vor 1 Monat"],"quickDown":["Morgen","1 Woche","1 Monat","100 Tage","1 Jahr"],"templates":["Geburtstag","Neujahr","Urlaub","Jahrestag","Rauchfreie Tage","Sport-Serie","Prüfung"],"seedCats":["Persönlich","Arbeit","Urlaub","Geburtstag","Gesundheit"],"seedEvents":["Neujahr","Projektabgabe","Sommerurlaub","Rauchfreie Tage","Mamas Geburtstag","Hochzeitstag"],"view":"Ansicht","pickDate":"Datum wählen","dateErr":"Bitte ein Datum wählen","webRemHelp":"Browser-Benachrichtigungen kommen, solange die Seite offen ist; die Android-App arbeitet im Hintergrund.","catPh":"z. B. Schule","catErr":"Kategorienamen eingeben","noNotif":"Dieser Browser unterstützt keine Benachrichtigungen","notifAlready":"Benachrichtigungen sind bereits an","notifBlocked":"Benachrichtigungen sind in den Browser-Einstellungen blockiert","backupDownloaded":"Backup heruntergeladen","resetDone":"Zurückgesetzt","linkCopiedClip":"Link in die Zwischenablage kopiert","pickPhoto":"Foto wählen","openInApp":"📱 In der App öffnen","addHere":"In diesem Browser zur Liste hinzufügen","addHereAnyway":"Trotzdem in diesem Browser hinzufügen","reminder":"Erinnerung","dateTime":"Datum und Uhrzeit","native":"Deutsch"},"fr":{"cancel":"Annuler","save":"Enregistrer","delete":"Supprimer","close":"Fermer","add":"Ajouter","edit":"Modifier","undo":"Annuler","share":"Partager","remove":"Retirer","change":"Modifier","optional":"Facultatif","uDay":"j","uWeek":"sem","uYear":"a","uMonth":"m","unitDays":"Jours","unitHms":"h : min : s","unitHours":"heures","unitMinutes":"minutes","unitSeconds":"secondes","completed":"Terminé","startsOn":"Début le","startedOn":"Commencé le","shareLeft":"restants","sharePassed":"écoulés","shareDone":"terminé","createProfile":"Crée ton profil","createProfileHint":"Ajoute un nom et une photo","search":"Rechercher","searchHint":"Rechercher un compteur…","listView":"Vue liste","gridView":"Vue grille","menu":"Menu","newCountdown":"Nouveau compteur","pinned":"Épinglé en haut","unpinned":"Désépinglé","duplicated":"Dupliqué","copySuffix":" (copie)","archived":"Archivé","unarchived":"Désarchivé","savedMsg":"Enregistré","createdMsg":"Compteur créé 🎉","exactHint":"Pour des rappels à la minute près, active l'autorisation dans le menu","profileSaved":"Profil enregistré","profileCleared":"Profil effacé","resetTitle":"Réinitialiser avec des exemples","resetText":"Tous tes compteurs seront supprimés et des exemples chargés. Action irréversible.","resetBtn":"Réinitialiser","sortHeader":"TRIER","themeHeader":"THÈME","menuLanguage":"🌐  Langue","menuProfile":"👤  Mon profil","menuCats":"🏷️  Gérer les catégories","menuNotif":"🔔  Autoriser les notifications","menuExact":"⏰  Autoriser les rappels exacts","menuExport":"💾  Exporter une sauvegarde","menuImport":"📂  Importer une sauvegarde","menuReset":"↺  Réinitialiser avec des exemples","languageTitle":"Langue","systemLanguage":"Langue du téléphone","chipAll":"Tous","chipPinned":"📌 Épinglés","chipDown":"⏳ Rebours","chipUp":"⏱ Compteurs","chipArchive":"🗄️ Archives","nextUp":"PROCHAIN","statActive":"Actifs","statWeek":"Cette semaine","statUp":"Compteurs","emptyArchiveTitle":"Les archives sont vides","emptyFirstTitle":"Crée ton premier compteur","emptyFilterTitle":"Rien ici","emptyArchiveText":"Les compteurs archivés apparaissent ici.","emptyFirstText":"Un anniversaire, un voyage, un examen… ou le temps écoulé depuis que tu as arrêté une habitude.","emptyFilterText":"Essaie un autre filtre ou une autre recherche.","createBtn":"Créer un compteur","options":"Options","cmEdit":"✏️  Modifier","cmPin":"📌  Épingler en haut","cmUnpin":"📌  Désépingler","cmDup":"📄  Dupliquer","cmShare":"📤  Partager","cmArchive":"🗄️  Archiver","cmUnarchive":"🗄️  Désarchiver","cmDelete":"🗑️  Supprimer","catsTitle":"Catégories","noCats":"Aucune catégorie","newCat":"Nouvelle catégorie","sinceTarget":" (depuis la date cible)","totWeeks":"Semaines au total","totDays":"Jours au total","totHours":"Heures au total","totMinutes":"Minutes au total","totSeconds":"Secondes au total","progress":"Progression","milestones":"Étapes","note":"Note","pin":"Épingler","unpin":"Désépingler","archive":"Archiver","unarchive":"Désarchiver","editorNew":"Nouveau compteur","editorEdit":"Modifier le compteur","quickTemplate":"Modèle rapide","titleLabel":"Titre","titlePh":"ex. Vacances d'été","titleErr":"Saisis un titre","typeLabel":"Type","dateLabelUp":"Date et heure de début","dateLabelDown":"Date et heure cibles","preview":"Aperçu","datePassed":"Date dépassée","repeatLabel":"Répétition","formatLabel":"Format d'affichage","colorLabel":"Couleur","iconLabel":"Icône","categoryLabel":"Catégorie","uncategorized":"Sans catégorie","remindersLabel":"Rappels","remindersHelp":"Les notifications arrivent même quand l'app est fermée. Pour les répétitions, elles sont reprogrammées à chaque fois.","pinToggle":"📌 Épingler en haut","shareTitle":"Partager avec un ami","shareIntro":"En touchant le lien, ton ami pourra ajouter le compteur à sa liste. Sans l'app, il le verra dans le navigateur.","sender":"De","addYourName":"Ajoute ton nom","addNameHint":"Pour que ton ami sache qui l'envoie","shareNote":"Inclure la note","noteHidden":"Les notes restent privées par défaut","qrHint":"Ton ami peut le scanner avec l'appareil photo","sendLink":"📨  Envoyer le lien","qrShow":"🔳  Code QR","qrHide":"Masquer le code QR","copyLink":"🔗  Copier","textOnly":"Partager en texte seul, sans lien","linkCopied":"Lien copié","receivedAnon":"Un compteur a été partagé avec toi","alreadyHave":"Ce compteur est déjà dans ta liste.","addAnyway":"Ajouter quand même","addToList":"Ajouter à ma liste","profileTitle":"Mon profil","addPhoto":"Ajouter une photo","changePhoto":"Changer la photo","photoFail":"Impossible de lire la photo","nameLabel":"Ton nom","namePh":"ex. Camille","bioLabel":"À propos","bioPh":"ex. Je compte jusqu'aux vacances ✈️","shareIcon":"Icône de partage","shareIconHint":"Cette icône apparaît à côté de ton nom sur les compteurs partagés.","frameColor":"Couleur du cadre","fromFriends":"D'amis","privacy":"🔒 Tes informations restent sur ce téléphone. Les compteurs partagés montrent ton nom et ton icône ; ta photo n'est jamais envoyée.","backupSaved":"Sauvegarde enregistrée","backupFail":"Impossible d'enregistrer la sauvegarde","invalidBackup":"Fichier de sauvegarde invalide","notifDenied":"Notifications refusées ; les rappels n'apparaîtront pas","notifOn":"Les notifications sont activées","importTitle":"Importer une sauvegarde","importBtn":"Importer","backupLoaded":"Sauvegarde chargée","linkFail":"Impossible d'ouvrir ce lien","notifNow":"C'est l'heure ! 🎉","widgetEmpty":"Aucun compteur — touche pour en ajouter","appName":"Compteur de temps","seedNote":"Préparer aussi la présentation.","modes":["Compte à rebours","Compteur","Automatique"],"repeats":["Pas de répétition","Tous les jours","Toutes les semaines","Tous les mois","Tous les ans"],"fmts":["Intelligent","Jours + heure","Jours seulement","Semaines + jours","Années / mois / jours","Heures au total","Minutes au total","Secondes au total"],"sorts":["Date la plus proche","Par nom","Ajout le plus récent"],"themes":["Système","Clair","Sombre"],"reminderOpts":["Au moment venu","10 min avant","1 heure avant","1 jour avant","1 semaine avant"],"dirLabels":["⏳ restants","⏱ écoulés","⌛ avant le début","✓ terminé"],"dirShort":["restants","écoulés","avant","terminé"],"breakdown":["Ans","Mois","Jours","Heures","Min","Sec"],"modeHelp":["Affiche le temps restant jusqu'à la date cible.","Compte le temps écoulé depuis une date de début (habitude, relation, sobriété…). Tu gagnes des étapes.","Décompte jusqu'à la date, puis compte automatiquement le temps écoulé une fois passée."],"quickUp":["Maintenant","Hier","Il y a 1 semaine","Il y a 1 mois"],"quickDown":["Demain","1 semaine","1 mois","100 jours","1 an"],"templates":["Anniversaire","Nouvel An","Vacances","Anniversaire de couple","Jours sans tabac","Série de sport","Examen"],"seedCats":["Personnel","Travail","Vacances","Anniversaire","Santé"],"seedEvents":["Nouvel An","Rendu du projet","Vacances d'été","Jours sans tabac","Anniversaire de maman","Anniversaire de mariage"],"view":"Affichage","pickDate":"Choisis une date","dateErr":"Choisis une date","webRemHelp":"Les notifications du navigateur arrivent tant que la page est ouverte ; l'app Android fonctionne en arrière-plan.","catPh":"ex. École","catErr":"Saisis un nom de catégorie","noNotif":"Ce navigateur ne prend pas en charge les notifications","notifAlready":"Les notifications sont déjà activées","notifBlocked":"Les notifications sont bloquées dans les réglages du navigateur","backupDownloaded":"Sauvegarde téléchargée","resetDone":"Réinitialisé","linkCopiedClip":"Lien copié dans le presse-papiers","pickPhoto":"Choisir une photo","openInApp":"📱 Ouvrir dans l'app","addHere":"Ajouter à ma liste dans ce navigateur","addHereAnyway":"Ajouter quand même dans ce navigateur","reminder":"Rappel","dateTime":"Date et heure","native":"Français"},"es":{"cancel":"Cancelar","save":"Guardar","delete":"Eliminar","close":"Cerrar","add":"Añadir","edit":"Editar","undo":"Deshacer","share":"Compartir","remove":"Quitar","change":"Cambiar","optional":"Opcional","uDay":"d","uWeek":"sem","uYear":"a","uMonth":"m","unitDays":"Días","unitHms":"h : min : s","unitHours":"horas","unitMinutes":"minutos","unitSeconds":"segundos","completed":"Completado","startsOn":"Empieza","startedOn":"Empezó","shareLeft":"restantes","sharePassed":"transcurridos","shareDone":"completado","createProfile":"Crea tu perfil","createProfileHint":"Añade un nombre y una foto","search":"Buscar","searchHint":"Buscar contadores…","listView":"Vista de lista","gridView":"Vista de cuadrícula","menu":"Menú","newCountdown":"Nuevo contador","pinned":"Fijado arriba","unpinned":"Desfijado","duplicated":"Duplicado","copySuffix":" (copia)","archived":"Archivado","unarchived":"Desarchivado","savedMsg":"Guardado","createdMsg":"Contador creado 🎉","exactHint":"Para recordatorios al minuto, activa el permiso en el menú","profileSaved":"Perfil guardado","profileCleared":"Perfil borrado","resetTitle":"Restablecer datos de ejemplo","resetText":"Se eliminarán todos tus contadores y se cargarán ejemplos. No se puede deshacer.","resetBtn":"Restablecer","sortHeader":"ORDENAR","themeHeader":"TEMA","menuLanguage":"🌐  Idioma","menuProfile":"👤  Mi perfil","menuCats":"🏷️  Gestionar categorías","menuNotif":"🔔  Permitir notificaciones","menuExact":"⏰  Permitir recordatorios exactos","menuExport":"💾  Exportar copia","menuImport":"📂  Importar copia","menuReset":"↺  Restablecer datos de ejemplo","languageTitle":"Idioma","systemLanguage":"Idioma del teléfono","chipAll":"Todos","chipPinned":"📌 Fijados","chipDown":"⏳ Atrás","chipUp":"⏱ Adelante","chipArchive":"🗄️ Archivo","nextUp":"PRÓXIMO","statActive":"Activos","statWeek":"Esta semana","statUp":"Adelante","emptyArchiveTitle":"El archivo está vacío","emptyFirstTitle":"Crea tu primer contador","emptyFilterTitle":"No hay nada aquí","emptyArchiveText":"Los contadores archivados aparecen aquí.","emptyFirstText":"Un cumpleaños, un viaje, un examen… o el tiempo desde que dejaste un hábito.","emptyFilterText":"Prueba con otro filtro u otra búsqueda.","createBtn":"Crear contador","options":"Opciones","cmEdit":"✏️  Editar","cmPin":"📌  Fijar arriba","cmUnpin":"📌  Desfijar","cmDup":"📄  Duplicar","cmShare":"📤  Compartir","cmArchive":"🗄️  Archivar","cmUnarchive":"🗄️  Desarchivar","cmDelete":"🗑️  Eliminar","catsTitle":"Categorías","noCats":"Aún no hay categorías","newCat":"Nueva categoría","sinceTarget":" (desde la fecha objetivo)","totWeeks":"Semanas totales","totDays":"Días totales","totHours":"Horas totales","totMinutes":"Minutos totales","totSeconds":"Segundos totales","progress":"Progreso","milestones":"Hitos","note":"Nota","pin":"Fijar","unpin":"Desfijar","archive":"Archivar","unarchive":"Desarchivar","editorNew":"Nuevo contador","editorEdit":"Editar contador","quickTemplate":"Plantilla rápida","titleLabel":"Título","titlePh":"p. ej. Vacaciones de verano","titleErr":"Escribe un título","typeLabel":"Tipo","dateLabelUp":"Fecha y hora de inicio","dateLabelDown":"Fecha y hora objetivo","preview":"Vista previa","datePassed":"La fecha ya pasó","repeatLabel":"Repetir","formatLabel":"Formato","colorLabel":"Color","iconLabel":"Icono","categoryLabel":"Categoría","uncategorized":"Sin categoría","remindersLabel":"Recordatorios","remindersHelp":"Las notificaciones llegan aunque la app esté cerrada. En los repetidos se programan de nuevo cada vez.","pinToggle":"📌 Fijar arriba","shareTitle":"Compartir con un amigo","shareIntro":"Al tocar el enlace, tu amigo puede añadir el contador a su lista. Sin la app, lo verá en el navegador.","sender":"De","addYourName":"Añade tu nombre","addNameHint":"Para que tu amigo sepa quién lo envía","shareNote":"Incluir la nota","noteHidden":"Las notas son privadas por defecto","qrHint":"Tu amigo puede escanearlo con la cámara","sendLink":"📨  Enviar enlace","qrShow":"🔳  Código QR","qrHide":"Ocultar código QR","copyLink":"🔗  Copiar","textOnly":"Compartir solo texto, sin enlace","linkCopied":"Enlace copiado","receivedAnon":"Han compartido un contador contigo","alreadyHave":"Este contador ya está en tu lista.","addAnyway":"Añadir igualmente","addToList":"Añadir a mi lista","profileTitle":"Mi perfil","addPhoto":"Añadir foto","changePhoto":"Cambiar foto","photoFail":"No se pudo leer la foto","nameLabel":"Tu nombre","namePh":"p. ej. Lucía","bioLabel":"Sobre mí","bioPh":"p. ej. Contando los días para las vacaciones ✈️","shareIcon":"Icono para compartir","shareIconHint":"Este icono aparece junto a tu nombre en los contadores que compartes.","frameColor":"Color del marco","fromFriends":"De amigos","privacy":"🔒 Tus datos se guardan solo en este teléfono. Los contadores compartidos muestran tu nombre e icono; tu foto nunca se envía.","backupSaved":"Copia guardada","backupFail":"No se pudo guardar la copia","invalidBackup":"Archivo de copia no válido","notifDenied":"Permiso de notificaciones denegado; no verás recordatorios","notifOn":"Las notificaciones están activadas","importTitle":"Importar copia","importBtn":"Importar","backupLoaded":"Copia cargada","linkFail":"No se pudo abrir este enlace","notifNow":"¡Llegó el momento! 🎉","widgetEmpty":"Aún no hay contadores — toca para añadir","appName":"Contador de tiempo","seedNote":"Preparar también la presentación.","modes":["Cuenta atrás","Cuenta adelante","Automático"],"repeats":["Sin repetición","Cada día","Cada semana","Cada mes","Cada año"],"fmts":["Inteligente","Días + hora","Solo días","Semanas + días","Años / meses / días","Horas totales","Minutos totales","Segundos totales"],"sorts":["Fecha más próxima","Por nombre","Añadidos recientemente"],"themes":["Sistema","Claro","Oscuro"],"reminderOpts":["En el momento","10 min antes","1 hora antes","1 día antes","1 semana antes"],"dirLabels":["⏳ restantes","⏱ transcurridos","⌛ para empezar","✓ completado"],"dirShort":["faltan","pasados","para","listo"],"breakdown":["Años","Meses","Días","Horas","Min","Seg"],"modeHelp":["Muestra cuánto falta para la fecha objetivo.","Cuenta el tiempo desde una fecha de inicio (hábitos, relaciones, sobriedad…). Ganas hitos.","Cuenta atrás hasta la fecha y, al pasar, empieza a contar hacia adelante automáticamente."],"quickUp":["Ahora","Ayer","Hace 1 semana","Hace 1 mes"],"quickDown":["Mañana","1 semana","1 mes","100 días","1 año"],"templates":["Cumpleaños","Año Nuevo","Vacaciones","Aniversario","Días sin fumar","Racha de ejercicio","Examen"],"seedCats":["Personal","Trabajo","Vacaciones","Cumpleaños","Salud"],"seedEvents":["Año Nuevo","Entrega del proyecto","Vacaciones de verano","Días sin fumar","Cumpleaños de mamá","Aniversario de boda"],"view":"Vista","pickDate":"Elige una fecha","dateErr":"Elige una fecha","webRemHelp":"Las notificaciones del navegador llegan mientras la página está abierta; la app de Android funciona en segundo plano.","catPh":"p. ej. Escuela","catErr":"Escribe un nombre de categoría","noNotif":"Este navegador no admite notificaciones","notifAlready":"Las notificaciones ya están activadas","notifBlocked":"Las notificaciones están bloqueadas en el navegador","backupDownloaded":"Copia descargada","resetDone":"Restablecido","linkCopiedClip":"Enlace copiado al portapapeles","pickPhoto":"Elegir foto","openInApp":"📱 Abrir en la app","addHere":"Añadir a mi lista en este navegador","addHereAnyway":"Añadir igualmente en este navegador","reminder":"Recordatorio","dateTime":"Fecha y hora","native":"Español"},"ru":{"cancel":"Отмена","save":"Сохранить","delete":"Удалить","close":"Закрыть","add":"Добавить","edit":"Изменить","undo":"Отменить","share":"Поделиться","remove":"Убрать","change":"Изменить","optional":"Необязательно","uDay":"д","uWeek":"н","uYear":"г","uMonth":"м","unitDays":"Дней","unitHms":"ч : мин : сек","unitHours":"часов","unitMinutes":"минут","unitSeconds":"секунд","completed":"Завершено","startsOn":"Начало","startedOn":"Начато","shareLeft":"осталось","sharePassed":"прошло","shareDone":"завершено","createProfile":"Создай профиль","createProfileHint":"Добавь имя и фото","search":"Поиск","searchHint":"Искать счётчики…","listView":"Список","gridView":"Сетка","menu":"Меню","newCountdown":"Новый счётчик","pinned":"Закреплено сверху","unpinned":"Откреплено","duplicated":"Скопировано","copySuffix":" (копия)","archived":"В архиве","unarchived":"Возвращено из архива","savedMsg":"Сохранено","createdMsg":"Счётчик создан 🎉","exactHint":"Для напоминаний точно в срок включи разрешение в меню","profileSaved":"Профиль сохранён","profileCleared":"Профиль очищен","resetTitle":"Сбросить к примерам","resetText":"Все счётчики будут удалены и загружены примеры. Это действие нельзя отменить.","resetBtn":"Сбросить","sortHeader":"СОРТИРОВКА","themeHeader":"ТЕМА","menuLanguage":"🌐  Язык","menuProfile":"👤  Мой профиль","menuCats":"🏷️  Категории","menuNotif":"🔔  Разрешить уведомления","menuExact":"⏰  Точные напоминания","menuExport":"💾  Экспорт копии","menuImport":"📂  Импорт копии","menuReset":"↺  Сбросить к примерам","languageTitle":"Язык","systemLanguage":"Язык телефона","chipAll":"Все","chipPinned":"📌 Закреплённые","chipDown":"⏳ Обратные","chipUp":"⏱ Прямые","chipArchive":"🗄️ Архив","nextUp":"СЛЕДУЮЩЕЕ","statActive":"Активные","statWeek":"На неделе","statUp":"Прямой счёт","emptyArchiveTitle":"Архив пуст","emptyFirstTitle":"Создай первый счётчик","emptyFilterTitle":"Здесь ничего нет","emptyArchiveText":"Здесь появятся счётчики из архива.","emptyFirstText":"День рождения, поездка, экзамен… или время с тех пор, как ты бросил привычку.","emptyFilterText":"Попробуй другой фильтр или запрос.","createBtn":"Создать счётчик","options":"Действия","cmEdit":"✏️  Изменить","cmPin":"📌  Закрепить","cmUnpin":"📌  Открепить","cmDup":"📄  Дублировать","cmShare":"📤  Поделиться","cmArchive":"🗄️  В архив","cmUnarchive":"🗄️  Из архива","cmDelete":"🗑️  Удалить","catsTitle":"Категории","noCats":"Категорий пока нет","newCat":"Новая категория","sinceTarget":" (с целевой даты)","totWeeks":"Всего недель","totDays":"Всего дней","totHours":"Всего часов","totMinutes":"Всего минут","totSeconds":"Всего секунд","progress":"Прогресс","milestones":"Вехи","note":"Заметка","pin":"Закрепить","unpin":"Открепить","archive":"В архив","unarchive":"Из архива","editorNew":"Новый счётчик","editorEdit":"Изменить счётчик","quickTemplate":"Быстрый шаблон","titleLabel":"Название","titlePh":"Напр. Летний отпуск","titleErr":"Введи название","typeLabel":"Тип","dateLabelUp":"Дата и время начала","dateLabelDown":"Целевая дата и время","preview":"Предпросмотр","datePassed":"Дата прошла","repeatLabel":"Повтор","formatLabel":"Формат","colorLabel":"Цвет","iconLabel":"Значок","categoryLabel":"Категория","uncategorized":"Без категории","remindersLabel":"Напоминания","remindersHelp":"Уведомления приходят, даже когда приложение закрыто. Для повторов они ставятся заново каждый раз.","pinToggle":"📌 Закрепить сверху","shareTitle":"Поделиться с другом","shareIntro":"Нажав на ссылку, друг сможет добавить счётчик в свой список. Без приложения он увидит его в браузере.","sender":"От","addYourName":"Добавь имя","addNameHint":"Чтобы друг видел, от кого счётчик","shareNote":"Добавить заметку","noteHidden":"Заметки по умолчанию скрыты","qrHint":"Друг может отсканировать его камерой телефона","sendLink":"📨  Отправить ссылку","qrShow":"🔳  QR-код","qrHide":"Скрыть QR-код","copyLink":"🔗  Копировать","textOnly":"Отправить только текст, без ссылки","linkCopied":"Ссылка скопирована","receivedAnon":"С тобой поделились счётчиком","alreadyHave":"Этот счётчик уже есть в твоём списке.","addAnyway":"Всё равно добавить","addToList":"Добавить в мой список","profileTitle":"Мой профиль","addPhoto":"Добавить фото","changePhoto":"Сменить фото","photoFail":"Не удалось прочитать фото","nameLabel":"Твоё имя","namePh":"Напр. Аня","bioLabel":"О себе","bioPh":"Напр. Считаю дни до отпуска ✈️","shareIcon":"Значок для обмена","shareIconHint":"Этот значок виден рядом с твоим именем в отправленных счётчиках.","frameColor":"Цвет рамки","fromFriends":"От друзей","privacy":"🔒 Данные хранятся только на этом телефоне. В отправленных счётчиках видны имя и значок; фото никогда не отправляется.","backupSaved":"Копия сохранена","backupFail":"Не удалось сохранить копию","invalidBackup":"Неверный файл копии","notifDenied":"Уведомления запрещены; напоминаний не будет","notifOn":"Уведомления включены","importTitle":"Импорт копии","importBtn":"Импортировать","backupLoaded":"Копия загружена","linkFail":"Не удалось открыть ссылку","notifNow":"Время пришло! 🎉","widgetEmpty":"Счётчиков пока нет — нажми, чтобы добавить","appName":"Счётчик времени","seedNote":"Подготовить и презентацию.","modes":["Обратный отсчёт","Прямой отсчёт","Авто"],"repeats":["Без повтора","Каждый день","Каждую неделю","Каждый месяц","Каждый год"],"fmts":["Умный","Дни + время","Только дни","Недели + дни","Годы / месяцы / дни","Всего часов","Всего минут","Всего секунд"],"sorts":["Ближайшая дата","По названию","Недавно добавленные"],"themes":["Системная","Светлая","Тёмная"],"reminderOpts":["В момент события","За 10 мин","За 1 час","За 1 день","За 1 неделю"],"dirLabels":["⏳ осталось","⏱ прошло","⌛ до начала","✓ завершено"],"dirShort":["осталось","прошло","до начала","готово"],"breakdown":["Лет","Мес.","Дней","Часов","Мин.","Сек."],"modeHelp":["Показывает, сколько осталось до целевой даты.","Считает время с даты начала (привычки, отношения, трезвость…). Ты получаешь вехи.","Считает до цели, а после неё автоматически начинает прямой отсчёт."],"quickUp":["Сейчас","Вчера","Неделю назад","Месяц назад"],"quickDown":["Завтра","1 неделя","1 месяц","100 дней","1 год"],"templates":["День рождения","Новый год","Отпуск","Годовщина","Дни без курения","Серия тренировок","Экзамен"],"seedCats":["Личное","Работа","Отпуск","Дни рождения","Здоровье"],"seedEvents":["Новый год","Сдача проекта","Летний отпуск","Дни без курения","День рождения мамы","Годовщина свадьбы"],"view":"Вид","pickDate":"Выбери дату","dateErr":"Выбери дату","webRemHelp":"Уведомления браузера приходят, пока страница открыта; приложение Android работает в фоне.","catPh":"Напр. Учёба","catErr":"Введи название категории","noNotif":"Этот браузер не поддерживает уведомления","notifAlready":"Уведомления уже включены","notifBlocked":"Уведомления заблокированы в настройках браузера","backupDownloaded":"Копия скачана","resetDone":"Сброшено","linkCopiedClip":"Ссылка скопирована","pickPhoto":"Выбрать фото","openInApp":"📱 Открыть в приложении","addHere":"Добавить в список в этом браузере","addHereAnyway":"Всё равно добавить в этом браузере","reminder":"Напоминание","dateTime":"Дата и время","native":"Русский"}};
+const LANGS=['tr','en','de','fr','es','ru'];
+const ruP=(n,a,b,c)=>{const x=n%100,y=n%10;return x>=11&&x<=14?c:y===1?a:y>=2&&y<=4?b:c};
+/* Sayıya bağlı metinler (Android'deki I18n.kt ile aynı) */
+const FN={
+  tr:{days:n=>`${nf(n)} gün`,hm:(h,m)=>`${h} sa ${m} dk`,greeting:x=>`Merhaba, ${x} 👋`,activeCount:n=>`${n} aktif sayaç`,deleted:x=>`“${x}” silindi`,
+      added:x=>`“${x}” listene eklendi 🎉`,completedAgo:n=>`Tamamlandı · ${nf(n)} gün önce`,milestoneDay:n=>`${nf(n)}. gün`,sharedByLine:x=>`📨 ${x} paylaştı`,
+      receivedFrom:x=>`${x} seninle bir sayaç paylaştı`,importConfirm:n=>`${n} sayaç içe aktarılacak ve mevcut verilerin değiştirilecek. Devam edilsin mi?`,
+      delCat:x=>`“${x}” kategorisi silinsin mi? Sayaçlar silinmez, kategorisiz olur.`},
+  en:{days:n=>n===1?'1 day':`${nf(n)} days`,hm:(h,m)=>`${h}h ${m}m`,greeting:x=>`Hi, ${x} 👋`,activeCount:n=>n===1?'1 active countdown':`${n} active countdowns`,
+      deleted:x=>`“${x}” deleted`,added:x=>`“${x}” added to your list 🎉`,completedAgo:n=>`Completed · ${n===1?'1 day':nf(n)+' days'} ago`,milestoneDay:n=>`Day ${nf(n)}`,
+      sharedByLine:x=>`📨 Shared by ${x}`,receivedFrom:x=>`${x} shared a countdown with you`,importConfirm:n=>`${n} countdowns will be imported, replacing your current data. Continue?`,
+      delCat:x=>`Delete the “${x}” category? Countdowns are kept without a category.`},
+  de:{days:n=>n===1?'1 Tag':`${nf(n)} Tage`,hm:(h,m)=>`${h} Std. ${m} Min.`,greeting:x=>`Hallo, ${x} 👋`,activeCount:n=>n===1?'1 aktiver Zähler':`${n} aktive Zähler`,
+      deleted:x=>`„${x}“ gelöscht`,added:x=>`„${x}“ zu deiner Liste hinzugefügt 🎉`,completedAgo:n=>`Abgeschlossen · vor ${n===1?'1 Tag':nf(n)+' Tagen'}`,milestoneDay:n=>`Tag ${nf(n)}`,
+      sharedByLine:x=>`📨 Geteilt von ${x}`,receivedFrom:x=>`${x} hat einen Zähler mit dir geteilt`,importConfirm:n=>`${n} Zähler werden importiert und ersetzen deine aktuellen Daten. Fortfahren?`,
+      delCat:x=>`Kategorie „${x}“ löschen? Die Zähler bleiben ohne Kategorie erhalten.`},
+  fr:{days:n=>n<=1?`${nf(n)} jour`:`${nf(n)} jours`,hm:(h,m)=>`${h} h ${m} min`,greeting:x=>`Bonjour, ${x} 👋`,activeCount:n=>n<=1?`${n} compteur actif`:`${n} compteurs actifs`,
+      deleted:x=>`« ${x} » supprimé`,added:x=>`« ${x} » ajouté à ta liste 🎉`,completedAgo:n=>`Terminé · il y a ${n<=1?nf(n)+' jour':nf(n)+' jours'}`,milestoneDay:n=>`Jour ${nf(n)}`,
+      sharedByLine:x=>`📨 Partagé par ${x}`,receivedFrom:x=>`${x} a partagé un compteur avec toi`,importConfirm:n=>`${n} compteurs seront importés et remplaceront tes données actuelles. Continuer ?`,
+      delCat:x=>`Supprimer la catégorie « ${x} » ? Les compteurs seront conservés sans catégorie.`},
+  es:{days:n=>n===1?'1 día':`${nf(n)} días`,hm:(h,m)=>`${h} h ${m} min`,greeting:x=>`Hola, ${x} 👋`,activeCount:n=>n===1?'1 contador activo':`${n} contadores activos`,
+      deleted:x=>`«${x}» eliminado`,added:x=>`«${x}» añadido a tu lista 🎉`,completedAgo:n=>`Completado · hace ${n===1?'1 día':nf(n)+' días'}`,milestoneDay:n=>`Día ${nf(n)}`,
+      sharedByLine:x=>`📨 Compartido por ${x}`,receivedFrom:x=>`${x} compartió un contador contigo`,importConfirm:n=>`Se importarán ${n} contadores y reemplazarán tus datos actuales. ¿Continuar?`,
+      delCat:x=>`¿Eliminar la categoría «${x}»? Los contadores se quedan sin categoría.`},
+  ru:{days:n=>`${nf(n)} `+ruP(n,'день','дня','дней'),hm:(h,m)=>`${h} ч ${m} мин`,greeting:x=>`Привет, ${x} 👋`,
+      activeCount:n=>`${n} `+ruP(n,'активный счётчик','активных счётчика','активных счётчиков'),deleted:x=>`«${x}» удалён`,added:x=>`«${x}» добавлен в твой список 🎉`,
+      completedAgo:n=>`Завершено · ${nf(n)} `+ruP(n,'день','дня','дней')+' назад',milestoneDay:n=>`${nf(n)}-й день`,sharedByLine:x=>`📨 Поделился(-ась) ${x}`,
+      receivedFrom:x=>`${x} поделился(-ась) с тобой счётчиком`,importConfirm:n=>`Будет импортировано счётчиков: ${n}. Текущие данные будут заменены. Продолжить?`,
+      delCat:x=>`Удалить категорию «${x}»? Счётчики останутся без категории.`},
+};
+const FORMAT_KEYS=['smart','dhms','days','wd','ymd','hours','min','sec'],REPEAT_KEYS=['none','daily','weekly','monthly','yearly'],MODE_KEYS=['down','up','auto'];
+const REM_MIN=[0,10,60,1440,10080],DIR_KEYS=['down','up','pre','done'];
+let LANG='tr',S=I18N.tr,F=FN.tr,FORMATS,REPEATS,REMINDERS,MODES,DIRLBL,TEMPLATES;
+const zip=(keys,vals)=>Object.fromEntries(keys.map((k,i)=>[k,vals[i]]));
+function resolveLang(set){if(LANGS.includes(set))return set;for(const l of navigator.languages||[navigator.language||'en']){const c=String(l).slice(0,2).toLowerCase();if(LANGS.includes(c))return c}return 'en'}
+function applyLang(){
+  LANG=resolveLang((state&&state.settings&&state.settings.lang)||'system');S=I18N[LANG];F=FN[LANG];
+  FORMATS=zip(FORMAT_KEYS,S.fmts);REPEATS=zip(REPEAT_KEYS,S.repeats);MODES=zip(MODE_KEYS,S.modes);DIRLBL=zip(DIR_KEYS,S.dirLabels);
+  REMINDERS=REM_MIN.map((m,i)=>[m,S.reminderOpts[i]]);
+  TEMPLATES=TEMPLATE_BASE.map((x,i)=>Object.assign({},x,{t:S.templates[i]}));
+  document.documentElement.lang=LANG;document.title=S.appName;
+  $('#bMe').title=S.profileTitle;$('#bSearch').title=S.search;$('#bView').title=S.view;$('#bMenu').title=S.menu;$('#fab').title=S.newCountdown;
+  $('#q').placeholder=S.searchHint;
+}
 const MILESTONES=[1,3,7,14,21,30,50,60,90,100,150,180,200,250,300,365,500,600,700,730,800,900,1000,1095,1500,1826,2000,2500,3000,3652,5000,7305,10000];
-const MODES={down:'Geri sayım',up:'İleri sayım',auto:'Otomatik'};
-const TEMPLATES=[
-  {e:'🎂',t:'Doğum günü',mode:'down',repeat:'yearly',c:'#ec4899',f:'days',r:[1440,0]},
-  {e:'🎄',t:'Yılbaşı',mode:'down',repeat:'yearly',c:'#ef4444',f:'dhms',r:[0],date:()=>{const n=new Date();return new Date(n.getFullYear()+1,0,1)}},
-  {e:'✈️',t:'Tatil',mode:'down',repeat:'none',c:'#0ea5e9',f:'days',r:[1440]},
-  {e:'💍',t:'Yıldönümü',mode:'auto',repeat:'yearly',c:'#a855f7',f:'smart',r:[1440]},
-  {e:'🚭',t:'Sigarasız günler',mode:'up',repeat:'none',c:'#22c55e',f:'dhms',r:[],date:()=>new Date()},
-  {e:'💪',t:'Spor serisi',mode:'up',repeat:'none',c:'#f97316',f:'days',r:[],date:()=>new Date()},
-  {e:'📚',t:'Sınav',mode:'down',repeat:'none',c:'#eab308',f:'dhms',r:[10080,1440,60]},
+const TEMPLATE_BASE=[
+  {e:'🎂',mode:'down',repeat:'yearly',c:'#ec4899',f:'days',r:[1440,0]},
+  {e:'🎄',mode:'down',repeat:'yearly',c:'#ef4444',f:'dhms',r:[0],date:()=>{const n=new Date();return new Date(n.getFullYear()+1,0,1)}},
+  {e:'✈️',mode:'down',repeat:'none',c:'#0ea5e9',f:'days',r:[1440]},
+  {e:'💍',mode:'auto',repeat:'yearly',c:'#a855f7',f:'smart',r:[1440]},
+  {e:'🚭',mode:'up',repeat:'none',c:'#22c55e',f:'dhms',r:[],date:()=>new Date()},
+  {e:'💪',mode:'up',repeat:'none',c:'#f97316',f:'days',r:[],date:()=>new Date()},
+  {e:'📚',mode:'down',repeat:'none',c:'#eab308',f:'dhms',r:[10080,1440,60]},
 ];
 
 /* ---------- Yardımcılar ---------- */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
-const nf=n=>new Intl.NumberFormat('tr-TR').format(n);
+const nf=n=>new Intl.NumberFormat(LANG).format(n);
 const clamp=p=>Math.max(0,Math.min(1,isFinite(p)?p:0));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 function parseLocal(s){const [d,t='00:00']=String(s).split('T');const [y,m,da]=d.split('-').map(Number);const [h,mi]=t.split(':').map(Number);return new Date(y,m-1,da,h||0,mi||0,0,0)}
@@ -295,7 +337,7 @@ function stepFrom(base,rep,k){
   return base;
 }
 function fmtDate(d,withTime=true){
-  const s=d.toLocaleDateString('tr-TR',{day:'numeric',month:'short',year:'numeric'});
+  const s=d.toLocaleDateString(LANG,{day:'numeric',month:'short',year:'numeric'});
   return withTime&&(d.getHours()||d.getMinutes())?`${s} · ${pad(d.getHours())}:${pad(d.getMinutes())}`:s;
 }
 function hmsStr(ms){const s=Math.floor(ms/1000);return `${pad(Math.floor(s/3600)%24)}:${pad(Math.floor(s/60)%60)}:${pad(s%60)}`}
@@ -310,22 +352,26 @@ function parts(a,b){
 }
 
 /* ---------- Durum ---------- */
-let state=load();
+let state=null;
+try{const raw=JSON.parse(localStorage.getItem(STORE));state={settings:(raw&&raw.settings)||{}}}catch(e){state={settings:{}}}
+applyLang();
+state=load();
 function seed(){
   const n=new Date(),now=n.getTime();
   const at=(days,h=0,mi=0)=>{const d=addDays(new Date(n.getFullYear(),n.getMonth(),n.getDate()),days);d.setHours(h,mi);return toLocalStr(d)};
-  const cats=[{id:'kisisel',name:'Kişisel',e:'🙂'},{id:'is',name:'İş',e:'💼'},{id:'tatil',name:'Tatil',e:'🏖️'},{id:'dogum',name:'Doğum günü',e:'🎂'},{id:'saglik',name:'Sağlık',e:'💚'}];
+  const sc=S.seedCats,se=S.seedEvents;
+  const cats=[{id:'kisisel',name:sc[0],e:'🙂'},{id:'is',name:sc[1],e:'💼'},{id:'tatil',name:sc[2],e:'🏖️'},{id:'dogum',name:sc[3],e:'🎂'},{id:'saglik',name:sc[4],e:'💚'}];
   const ev=(o)=>Object.assign({id:uid(),createdAt:now-20*D,mode:'down',repeat:'none',format:'smart',color:COLORS[0],emoji:'⏳',category:'',reminders:[],pinned:false,archived:false,note:'',fired:{}},o);
   return {
     cats,
-    settings:{view:'grid',sort:'soon',theme:'system',filter:'all'},
+    settings:{view:'grid',sort:'soon',theme:'system',filter:'all',lang:(state&&state.settings&&state.settings.lang)||'system'},
     events:[
-      ev({title:'Yılbaşı',emoji:'🎄',date:toLocalStr(new Date(n.getFullYear()+1,0,1)),repeat:'yearly',format:'dhms',color:'#ef4444',category:'kisisel',pinned:true,reminders:[1440,0]}),
-      ev({title:'Proje teslimi',emoji:'💼',date:at(3,17,0),format:'dhms',color:'#5b5bd6',category:'is',reminders:[60],note:'Sunum dosyasını da hazırla.'}),
-      ev({title:'Yaz tatili',emoji:'✈️',date:at(190,9,0),format:'days',color:'#0ea5e9',category:'tatil',createdAt:now-40*D}),
-      ev({title:'Sigarasız günler',emoji:'🚭',mode:'up',date:at(-45,8,30),format:'dhms',color:'#22c55e',category:'saglik'}),
-      ev({title:'Annemin doğum günü',emoji:'🎂',date:at(-345),repeat:'yearly',format:'days',color:'#ec4899',category:'dogum',reminders:[10080,1440]}),
-      ev({title:'Evlilik yıldönümü',emoji:'💍',mode:'auto',date:at(-1200),format:'ymd',color:'#a855f7',category:'kisisel'}),
+      ev({title:se[0],emoji:'🎄',date:toLocalStr(new Date(n.getFullYear()+1,0,1)),repeat:'yearly',format:'dhms',color:'#ef4444',category:'kisisel',pinned:true,reminders:[1440,0]}),
+      ev({title:se[1],emoji:'💼',date:at(3,17,0),format:'dhms',color:'#5b5bd6',category:'is',reminders:[60],note:S.seedNote}),
+      ev({title:se[2],emoji:'✈️',date:at(190,9,0),format:'days',color:'#0ea5e9',category:'tatil',createdAt:now-40*D}),
+      ev({title:se[3],emoji:'🚭',mode:'up',date:at(-45,8,30),format:'dhms',color:'#22c55e',category:'saglik'}),
+      ev({title:se[4],emoji:'🎂',date:at(-345),repeat:'yearly',format:'days',color:'#ec4899',category:'dogum',reminders:[10080,1440]}),
+      ev({title:se[5],emoji:'💍',mode:'auto',date:at(-1200),format:'ymd',color:'#a855f7',category:'kisisel'}),
     ]
   };
 }
@@ -366,22 +412,21 @@ function fmtValue(c,f){
   const ms=Math.max(0,c.ms),up=c.dir==='up'||c.dir==='done',days=ms/D;
   if(f==='smart')f=days>=365?'ymd':days>=1?'dhms':'clock';
   switch(f){
-    case 'days':{const n=up?Math.floor(days):Math.ceil(days);return {main:nf(n),unit:'Gün'}}
-    case 'dhms':{const d=Math.floor(days);return d>0?{main:nf(d)+'g',unit:hmsStr(ms)}:{main:hmsStr(ms),unit:'saat : dk : sn'}}
-    case 'wd':{const d=Math.floor(days),w=Math.floor(d/7),r=d%7;return w?{main:`${nf(w)}hf ${r}g`,unit:hmsStr(ms)}:{main:`${r}g`,unit:hmsStr(ms)}}
-    case 'ymd':{const p=parts(c.a,c.b),arr=[];if(p.y)arr.push(p.y+'y');if(p.m)arr.push(p.m+'a');arr.push(p.d+'g');
+    case 'days':{const n=up?Math.floor(days):Math.ceil(days);return {main:nf(n),unit:S.unitDays}}
+    case 'dhms':{const d=Math.floor(days);return d>0?{main:nf(d)+S.uDay,unit:hmsStr(ms)}:{main:hmsStr(ms),unit:S.unitHms}}
+    case 'wd':{const d=Math.floor(days),w=Math.floor(d/7),r=d%7;return w?{main:`${nf(w)}${S.uWeek} ${r}${S.uDay}`,unit:hmsStr(ms)}:{main:`${r}${S.uDay}`,unit:hmsStr(ms)}}
+    case 'ymd':{const p=parts(c.a,c.b),arr=[];if(p.y)arr.push(p.y+S.uYear);if(p.m)arr.push(p.m+S.uMonth);arr.push(p.d+S.uDay);
       return {main:arr.slice(0,2).join(' '),unit:(arr.length>2?arr[2]+' · ':'')+`${pad(p.h)}:${pad(p.mi)}:${pad(p.s)}`}}
-    case 'hours':return {main:nf(Math.floor(ms/36e5)),unit:'saat'};
-    case 'min':return {main:nf(Math.floor(ms/6e4)),unit:'dakika'};
-    case 'sec':return {main:nf(Math.floor(ms/1e3)),unit:'saniye'};
-    default:return {main:hmsStr(ms),unit:'saat : dk : sn'};
+    case 'hours':return {main:nf(Math.floor(ms/36e5)),unit:S.unitHours};
+    case 'min':return {main:nf(Math.floor(ms/6e4)),unit:S.unitMinutes};
+    case 'sec':return {main:nf(Math.floor(ms/1e3)),unit:S.unitSeconds};
+    default:return {main:hmsStr(ms),unit:S.unitHms};
   }
 }
-const DIRLBL={down:'⏳ kaldı',up:'⏱ geçti',pre:'⌛ başlamasına',done:'✓ tamamlandı'};
 const sizeCls=s=>{const l=s.length;return l<=3?'xl':l<=5?'lg':l<=8?'md':'sm'};
 function ring(c,v,size){
   const C=2*Math.PI*52,p=c.dir==='done'?1:clamp(c.progress);
-  const main=c.dir==='done'?'✓':v.main,unit=c.dir==='done'?'Tamamlandı':v.unit;
+  const main=c.dir==='done'?'✓':v.main,unit=c.dir==='done'?S.completed:v.unit;
   return `<div class="ring ring-${size}"><svg viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="52"/><circle class="prg" cx="60" cy="60" r="52" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${(C*(1-p)).toFixed(2)}"/></svg><div class="rv"><b class="${sizeCls(main)}">${esc(main)}</b><small>${esc(unit)}</small></div></div>`;
 }
 
@@ -391,27 +436,27 @@ const ICON_ROWS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 const ICON_MORE='<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>';
 
 function visibleEvents(){
-  const f=state.settings.filter,q=($('#q').value||'').trim().toLocaleLowerCase('tr');
+  const f=state.settings.filter,q=($('#q').value||'').trim().toLocaleLowerCase(LANG);
   let list=state.events.filter(e=>f==='archive'?e.archived:!e.archived);
   if(f==='pinned')list=list.filter(e=>e.pinned);
   else if(f==='down'||f==='up')list=list.filter(e=>{const d=compute(e).dir;return f==='down'?(d==='down'||d==='pre'):(d==='up')});
   else if(!['all','archive'].includes(f))list=list.filter(e=>e.category===f);
-  if(q)list=list.filter(e=>(e.title+' '+e.note).toLocaleLowerCase('tr').includes(q));
+  if(q)list=list.filter(e=>(e.title+' '+e.note).toLocaleLowerCase(LANG).includes(q));
   const now=new Date(),key=e=>{const c=compute(e,now);return c.dir==='down'||c.dir==='pre'?c.ms:c.dir==='up'?1e15+c.ms:2e15+c.ms};
   const s=state.settings.sort;
-  list.sort((a,b)=>(b.pinned-a.pinned)||(s==='name'?a.title.localeCompare(b.title,'tr'):s==='created'?b.createdAt-a.createdAt:key(a)-key(b)));
+  list.sort((a,b)=>(b.pinned-a.pinned)||(s==='name'?a.title.localeCompare(b.title,LANG):s==='created'?b.createdAt-a.createdAt:key(a)-key(b)));
   return list;
 }
 function cardLive(ev,c,size){return ring(c,fmtValue(c,ev.format),size)}
 function cardFoot(ev,c){
   const cat=catOf(ev.category),b=[`<span class="pill dir">${DIRLBL[c.dir]}</span>`];
   if(ev.repeat!=='none'&&ev.mode!=='up')b.push(`<span class="pill" title="${REPEATS[ev.repeat]}">🔁</span>`);
-  if(ev.reminders?.length&&ev.mode!=='up')b.push(`<span class="pill" title="Hatırlatıcı">🔔${ev.reminders.length}</span>`);
+  if(ev.reminders?.length&&ev.mode!=='up')b.push(`<span class="pill" title="${S.reminder}">🔔${ev.reminders.length}</span>`);
   if(cat&&state.settings.view==='rows')b.push(`<span class="pill">${esc(cat.e)} ${esc(cat.name)}</span>`);
   return b.join('');
 }
 function dateLine(ev,c){
-  if(ev.mode==='up')return (c.dir==='pre'?'Başlangıç ':'Başladı ')+fmtDate(c.target);
+  if(ev.mode==='up')return (c.dir==='pre'?S.startsOn:S.startedOn)+' '+fmtDate(c.target);
   return fmtDate(c.target);
 }
 function render(){
@@ -424,9 +469,9 @@ function render(){
   if(!evs.length){
     const f=state.settings.filter,any=state.events.length;
     list.innerHTML=`<div class="empty" style="grid-column:1/-1"><div class="big">${f==='archive'?'🗄️':'⏳'}</div>
-      <h2>${f==='archive'?'Arşiv boş':any?'Burada bir şey yok':'İlk sayacını oluştur'}</h2>
-      <p>${f==='archive'?'Arşivlediğin etkinlikler burada görünür.':any?'Filtreyi ya da aramayı değiştirmeyi dene.':'Doğum günü, tatil, sınav… ya da bir alışkanlığı bıraktığın günden beri geçen süre.'}</p>
-      ${any?'':'<button class="btn pri" onclick="openEditor()">Sayaç oluştur</button>'}</div>`;
+      <h2>${f==='archive'?S.emptyArchiveTitle:any?S.emptyFilterTitle:S.emptyFirstTitle}</h2>
+      <p>${f==='archive'?S.emptyArchiveText:any?S.emptyFilterText:S.emptyFirstText}</p>
+      ${any?'':`<button class="btn pri" onclick="openEditor()">${S.createBtn}</button>`}</div>`;
     return;
   }
   const size=state.settings.view==='grid'?'m':'s';
@@ -435,15 +480,15 @@ function render(){
       ${ev.pinned?'<span class="pin">📌</span>':''}
       <div class="card-h"><span class="emo">${esc(ev.emoji)}</span>
         <div class="ttl"><h3>${esc(ev.title)}</h3><p>${dateLine(ev,c)}</p></div>
-        <button class="icon-btn more" data-menu="${ev.id}" aria-label="Seçenekler">${ICON_MORE}</button></div>
+        <button class="icon-btn more" data-menu="${ev.id}" aria-label="${S.options}">${ICON_MORE}</button></div>
       <div class="cv" data-live="${ev.id}" data-kind="${size}" data-dir="${c.dir}">${cardLive(ev,c,size)}</div>
       <div class="card-f">${cardFoot(ev,c)}</div>
     </article>`}).join('');
 }
 function renderChips(){
   const act=state.events.filter(e=>!e.archived),cnt=f=>act.filter(f).length;
-  const items=[['all','Tümü',act.length],['pinned','📌 Sabit',cnt(e=>e.pinned)],['down','⏳ Geri',null],['up','⏱ İleri',null],
-    ...state.cats.map(c=>[c.id,`${c.e} ${c.name}`,cnt(e=>e.category===c.id)]),['archive','🗄️ Arşiv',state.events.filter(e=>e.archived).length]];
+  const items=[['all',S.chipAll,act.length],['pinned',S.chipPinned,cnt(e=>e.pinned)],['down',S.chipDown,null],['up',S.chipUp,null],
+    ...state.cats.map(c=>[c.id,`${c.e} ${c.name}`,cnt(e=>e.category===c.id)]),['archive',S.chipArchive,state.events.filter(e=>e.archived).length]];
   $('#chips').innerHTML=items.map(([id,l,n])=>`<button class="chip ${state.settings.filter===id?'on':''}" data-f="${id}">${esc(l)}${n!=null?`<span class="n">${n}</span>`:''}</button>`).join('');
 }
 function nextUp(now=new Date()){
@@ -459,37 +504,37 @@ function renderHero(){
   $('#heroWrap').innerHTML=`
    <div class="hero" style="--c:${e.color}" data-open="${e.id}">
      <div class="bg">${esc(e.emoji)}</div>
-     <div class="k">Sıradaki</div><div class="t">${esc(e.emoji)} ${esc(e.title)}</div>
+     <div class="k">${S.nextUp}</div><div class="t">${esc(e.emoji)} ${esc(e.title)}</div>
      <div class="v" data-live="${e.id}" data-kind="hero" data-dir="${c.dir}">${heroLive(c)}</div>
      <div class="s">${fmtDate(c.target)}</div>
    </div>
    <div class="stats">
-     <div class="stat" style="--ic:#5b5bd6"><i>${IC_TIMER}</i><div><b>${act.length}</b><span>Aktif sayaç</span></div></div>
-     <div class="stat" style="--ic:#f97316"><i>${IC_CAL}</i><div><b>${week}</b><span>Bu hafta</span></div></div>
-     <div class="stat" style="--ic:#22c55e"><i>${IC_UP}</i><div><b>${ups}</b><span>İleri sayım</span></div></div>
+     <div class="stat" style="--ic:#5b5bd6"><i>${IC_TIMER}</i><div><b>${act.length}</b><span>${S.statActive}</span></div></div>
+     <div class="stat" style="--ic:#f97316"><i>${IC_CAL}</i><div><b>${week}</b><span>${S.statWeek}</span></div></div>
+     <div class="stat" style="--ic:#22c55e"><i>${IC_UP}</i><div><b>${ups}</b><span>${S.statUp}</span></div></div>
    </div>`;
 }
-function heroLive(c){const d=Math.floor(c.ms/D);return (d?`${nf(d)} gün `:'')+hmsStr(c.ms)}
+function heroLive(c){const d=Math.floor(c.ms/D);return (d?F.days(d)+' ':'')+hmsStr(c.ms)}
 
 /* ---------- Ayrıntı ---------- */
 function detailLive(ev,c){
   const v=fmtValue(c,ev.format),p=parts(c.a,c.b),ms=c.ms;
   let h=`<div class="det-ring">${ring(c,v,'l')}</div>
-    <div class="dirlbl">${c.dir==='done'?`Tamamlandı · ${nf(Math.floor(ms/D))} gün önce`:DIRLBL[c.dir]}${c.flipped?' (hedef tarihten beri)':''}</div>
-    <div class="bd">${[['y','Yıl'],['m','Ay'],['d','Gün'],['h','Saat'],['mi','Dakika'],['s','Saniye']].map(([k,l])=>`<div><b>${p[k]}</b><span>${l}</span></div>`).join('')}</div>
+    <div class="dirlbl">${c.dir==='done'?F.completedAgo(Math.floor(ms/D)):DIRLBL[c.dir]}${c.flipped?S.sinceTarget:''}</div>
+    <div class="bd">${['y','m','d','h','mi','s'].map((k,i)=>[k,S.breakdown[i]]).map(([k,l])=>`<div><b>${p[k]}</b><span>${l}</span></div>`).join('')}</div>
     <div class="tot">
-      <div><span>Toplam hafta</span><b>${nf(Math.floor(ms/(7*D)))}</b></div>
-      <div><span>Toplam gün</span><b>${nf(Math.floor(ms/D))}</b></div>
-      <div><span>Toplam saat</span><b>${nf(Math.floor(ms/36e5))}</b></div>
-      <div><span>Toplam dakika</span><b>${nf(Math.floor(ms/6e4))}</b></div>
-      <div><span>Toplam saniye</span><b>${nf(Math.floor(ms/1e3))}</b></div>
-      ${c.dir==='down'?`<div><span>İlerleme</span><b>%${(c.progress*100).toFixed(1)}</b></div>`:''}
+      <div><span>${S.totWeeks}</span><b>${nf(Math.floor(ms/(7*D)))}</b></div>
+      <div><span>${S.totDays}</span><b>${nf(Math.floor(ms/D))}</b></div>
+      <div><span>${S.totHours}</span><b>${nf(Math.floor(ms/36e5))}</b></div>
+      <div><span>${S.totMinutes}</span><b>${nf(Math.floor(ms/6e4))}</b></div>
+      <div><span>${S.totSeconds}</span><b>${nf(Math.floor(ms/1e3))}</b></div>
+      ${c.dir==='down'?`<div><span>${S.progress}</span><b>%${(c.progress*100).toFixed(1)}</b></div>`:''}
     </div>`;
   if(c.dir==='up'){
     const days=ms/D,start=c.a,list=MILESTONES.filter(m=>m<=Math.max(c.next,30)*3).slice(0,40);
     const shown=list.filter(m=>m>=days?m<=c.next*4:true).slice(-9);
-    h+=`<div class="sec"><span class="lbl">Kilometre taşları</span><div class="ms">${shown.map(m=>{
-      const ok=days>=m,nx=m===c.next;return `<div class="${ok?'ok':''} ${nx?'nx':''}">${ok?'✅':nx?'🎯':'⚪'} <b>${nf(m)}. gün</b><span class="d">${fmtDate(addDays(start,m),false)}</span></div>`}).join('')}</div></div>`;
+    h+=`<div class="sec"><span class="lbl">${S.milestones}</span><div class="ms">${shown.map(m=>{
+      const ok=days>=m,nx=m===c.next;return `<div class="${ok?'ok':''} ${nx?'nx':''}">${ok?'✅':nx?'🎯':'⚪'} <b>${F.milestoneDay(m)}</b><span class="d">${fmtDate(addDays(start,m),false)}</span></div>`}).join('')}</div></div>`;
   }
   return h;
 }
@@ -498,14 +543,14 @@ function openDetail(id){
   openSheet(`<div style="--c:${ev.color}">
     <div class="grab"></div>
     <div class="det-top"><div class="emo">${esc(ev.emoji)}</div><h2>${esc(ev.title)}</h2>
-      <p>${MODES[ev.mode]} · ${dateLine(ev,c)}${ev.repeat!=='none'&&ev.mode!=='up'?' · 🔁 '+REPEATS[ev.repeat]:''}${cat?' · '+esc(cat.e+' '+cat.name):''}</p>${ev.sharedBy?`<p style="color:var(--c);margin-top:2px">📨 ${esc(ev.sharedBy)} paylaştı</p>`:''}</div>
+      <p>${MODES[ev.mode]} · ${dateLine(ev,c)}${ev.repeat!=='none'&&ev.mode!=='up'?' · 🔁 '+REPEATS[ev.repeat]:''}${cat?' · '+esc(cat.e+' '+cat.name):''}</p>${ev.sharedBy?`<p style="color:var(--c);margin-top:2px">${esc(F.sharedByLine(ev.sharedBy))}</p>`:''}</div>
     <div data-live="${ev.id}" data-kind="detail" data-dir="${c.dir}">${detailLive(ev,c)}</div>
-    ${ev.note?`<div class="sec"><span class="lbl">Not</span><div class="note">${esc(ev.note)}</div></div>`:''}
+    ${ev.note?`<div class="sec"><span class="lbl">${S.note}</span><div class="note">${esc(ev.note)}</div></div>`:''}
     <div class="acts">
-      <button data-act="edit" data-id="${ev.id}"><span>✏️</span>Düzenle</button>
-      <button data-act="share" data-id="${ev.id}"><span>📤</span>Paylaş</button>
-      <button data-act="pin" data-id="${ev.id}"><span>📌</span>${ev.pinned?'Sabiti kaldır':'Sabitle'}</button>
-      <button data-act="archive" data-id="${ev.id}"><span>🗄️</span>${ev.archived?'Arşivden çık':'Arşivle'}</button>
+      <button data-act="edit" data-id="${ev.id}"><span>✏️</span>${S.edit}</button>
+      <button data-act="share" data-id="${ev.id}"><span>📤</span>${S.share}</button>
+      <button data-act="pin" data-id="${ev.id}"><span>📌</span>${ev.pinned?S.unpin:S.pin}</button>
+      <button data-act="archive" data-id="${ev.id}"><span>🗄️</span>${ev.archived?S.unarchive:S.archive}</button>
     </div></div>`);
 }
 
@@ -518,26 +563,26 @@ function openEditor(id){
     color:COLORS[0],emoji:'⏳',category:state.cats.find(c=>c.id===state.settings.filter)?.id||'',reminders:[],pinned:false,archived:false,note:'',fired:{}};
   const [d,t]=draft.date.split('T');
   openSheet(`<div class="grab"></div>
-    <div class="sh-h"><h2>${ev?'Sayacı düzenle':'Yeni sayaç'}</h2><button class="icon-btn" data-act="close">✕</button></div>
-    ${ev?'':`<div class="fld"><span class="lbl">Hızlı şablon</span><div class="toggles">${TEMPLATES.map((t,i)=>`<button class="tg" data-tpl="${i}">${t.e} ${t.t}</button>`).join('')}</div></div>`}
-    <div class="fld"><label for="fTitle">Başlık</label><input class="inp" id="fTitle" maxlength="60" placeholder="Örn. Antalya tatili" value="${esc(draft.title)}"></div>
-    <div class="fld"><span class="lbl">Sayaç türü</span>
+    <div class="sh-h"><h2>${ev?S.editorEdit:S.editorNew}</h2><button class="icon-btn" data-act="close">✕</button></div>
+    ${ev?'':`<div class="fld"><span class="lbl">${S.quickTemplate}</span><div class="toggles">${TEMPLATES.map((t,i)=>`<button class="tg" data-tpl="${i}">${t.e} ${t.t}</button>`).join('')}</div></div>`}
+    <div class="fld"><label for="fTitle">${S.titleLabel}</label><input class="inp" id="fTitle" maxlength="60" placeholder="${esc(S.titlePh)}" value="${esc(draft.title)}"></div>
+    <div class="fld"><span class="lbl">${S.typeLabel}</span>
       <div class="seg" id="fMode">${Object.entries(MODES).map(([k,l])=>`<button data-mode="${k}">${l}</button>`).join('')}</div>
       <div class="hint" id="modeHint"></div></div>
-    <div class="fld"><label id="dateLbl">Tarih ve saat</label>
+    <div class="fld"><label id="dateLbl">${S.dateTime}</label>
       <div class="row2"><input class="inp" type="date" id="fDate" value="${d}"><input class="inp" type="time" id="fTime" value="${t||'00:00'}"></div>
       <div class="toggles" style="margin-top:8px" id="quickDates"></div></div>
     <div class="fld"><div class="preview" id="prev"></div></div>
-    <div class="fld" id="repFld"><label for="fRepeat">Tekrar</label><select class="inp" id="fRepeat">${Object.entries(REPEATS).map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></div>
-    <div class="fld"><label for="fFormat">Gösterim biçimi</label><select class="inp" id="fFormat">${Object.entries(FORMATS).map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></div>
-    <div class="fld"><span class="lbl">Renk</span><div class="swatches" id="fColor">${COLORS.map(c=>`<button class="sw" style="--c:${c}" data-color="${c}" aria-label="${c}"></button>`).join('')}</div></div>
-    <div class="fld"><span class="lbl">Simge</span><div class="emojis" id="fEmoji">${EMOJIS.map(e=>`<button data-emoji="${e}">${e}</button>`).join('')}</div></div>
-    <div class="fld"><label for="fCat">Kategori</label><select class="inp" id="fCat"><option value="">Kategorisiz</option>${state.cats.map(c=>`<option value="${c.id}">${esc(c.e+' '+c.name)}</option>`).join('')}</select></div>
-    <div class="fld" id="remFld"><span class="lbl">Hatırlatıcılar</span><div class="toggles" id="fRem">${REMINDERS.map(([m,l])=>`<button class="tg" data-rem="${m}">🔔 ${l}</button>`).join('')}</div>
-      <div class="hint">Uygulama açıkken tarayıcı bildirimi gönderilir (Android sürümünde arka planda çalışacak).</div></div>
-    <div class="fld"><label for="fNote">Not</label><textarea class="inp" id="fNote" rows="3" maxlength="500" placeholder="İsteğe bağlı">${esc(draft.note)}</textarea></div>
-    <label class="check"><input type="checkbox" id="fPin" ${draft.pinned?'checked':''}> Üste sabitle</label>
-    <div class="btns">${ev?`<button class="btn dng" data-act="delete" data-id="${ev.id}">Sil</button>`:''}<button class="btn" data-act="close">Vazgeç</button><button class="btn pri" id="fSave">Kaydet</button></div>`);
+    <div class="fld" id="repFld"><label for="fRepeat">${S.repeatLabel}</label><select class="inp" id="fRepeat">${Object.entries(REPEATS).map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></div>
+    <div class="fld"><label for="fFormat">${S.formatLabel}</label><select class="inp" id="fFormat">${Object.entries(FORMATS).map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></div>
+    <div class="fld"><span class="lbl">${S.colorLabel}</span><div class="swatches" id="fColor">${COLORS.map(c=>`<button class="sw" style="--c:${c}" data-color="${c}" aria-label="${c}"></button>`).join('')}</div></div>
+    <div class="fld"><span class="lbl">${S.iconLabel}</span><div class="emojis" id="fEmoji">${EMOJIS.map(e=>`<button data-emoji="${e}">${e}</button>`).join('')}</div></div>
+    <div class="fld"><label for="fCat">${S.categoryLabel}</label><select class="inp" id="fCat"><option value="">${S.uncategorized}</option>${state.cats.map(c=>`<option value="${c.id}">${esc(c.e+' '+c.name)}</option>`).join('')}</select></div>
+    <div class="fld" id="remFld"><span class="lbl">${S.remindersLabel}</span><div class="toggles" id="fRem">${REMINDERS.map(([m,l])=>`<button class="tg" data-rem="${m}">🔔 ${l}</button>`).join('')}</div>
+      <div class="hint">${S.webRemHelp}</div></div>
+    <div class="fld"><label for="fNote">${S.note}</label><textarea class="inp" id="fNote" rows="3" maxlength="500" placeholder="${S.optional}">${esc(draft.note)}</textarea></div>
+    <label class="check"><input type="checkbox" id="fPin" ${draft.pinned?'checked':''}> ${S.pinToggle.replace('📌 ','')}</label>
+    <div class="btns">${ev?`<button class="btn dng" data-act="delete" data-id="${ev.id}">${S.delete}</button>`:''}<button class="btn" data-act="close">${S.cancel}</button><button class="btn pri" id="fSave">${S.save}</button></div>`);
   $('#fRepeat').value=draft.repeat;$('#fFormat').value=draft.format;$('#fCat').value=draft.category;
   syncEditor();
   if(!ev)setTimeout(()=>$('#fTitle').focus(),250);
@@ -553,36 +598,36 @@ function syncEditor(){
   document.querySelectorAll('#fEmoji button').forEach(b=>b.classList.toggle('on',b.dataset.emoji===draft.emoji));
   document.querySelectorAll('#fRem .tg').forEach(b=>b.classList.toggle('on',draft.reminders.includes(+b.dataset.rem)));
   const up=draft.mode==='up';
-  $('#modeHint').textContent={down:'Hedef tarihe ne kadar kaldığını gösterir.',up:'Başlangıç tarihinden beri geçen süreyi sayar (alışkanlık, ilişki, ayıklık…). Kilometre taşları kazanırsın.',auto:'Hedefe kadar geri sayar, tarih geçince otomatik olarak ileri saymaya başlar.'}[draft.mode];
-  $('#dateLbl').textContent=up?'Başlangıç tarihi ve saati':'Hedef tarih ve saat';
+  $('#modeHint').textContent=S.modeHelp[MODE_KEYS.indexOf(draft.mode)];
+  $('#dateLbl').textContent=up?S.dateLabelUp:S.dateLabelDown;
   $('#repFld').style.display=up?'none':'';$('#remFld').style.display=up?'none':'';
-  $('#quickDates').innerHTML=(up?[['Şimdi',0],['Dün',-1],['1 hafta önce',-7],['1 ay önce',-30]]:[['Yarın',1],['1 hafta',7],['1 ay',30],['100 gün',100],['1 yıl',365]])
+  $('#quickDates').innerHTML=(up?S.quickUp.map((l,i)=>[l,[0,-1,-7,-30][i]]):S.quickDown.map((l,i)=>[l,[1,7,30,100,365][i]]))
     .map(([l,dd])=>`<button class="tg" data-qd="${dd}">${l}</button>`).join('');
   updatePreview();
 }
 function updatePreview(){
   if(!$('#prev'))return;readEditor();
-  if(!$('#fDate').value){$('#prev').innerHTML='<span class="pt">Bir tarih seç</span>';return}
+  if(!$('#fDate').value){$('#prev').innerHTML=`<span class="pt">${S.pickDate}</span>`;return}
   const tmp=Object.assign({},draft,{createdAt:draft.createdAt||Date.now()}),c=compute(tmp),v=fmtValue(c,tmp.format);
   $('#prev').style.setProperty('--c',draft.color);
-  $('#prev').innerHTML=`${ring(c,v,'s')}<div><div class="pt">Önizleme · ${DIRLBL[c.dir]}</div><div class="pv">${c.dir==='done'?'Tarih geçti':esc(v.main+' '+v.unit)}</div><div class="pt">${dateLine(tmp,c)}</div></div>`;
+  $('#prev').innerHTML=`${ring(c,v,'s')}<div><div class="pt">${S.preview} · ${DIRLBL[c.dir]}</div><div class="pv">${c.dir==='done'?S.datePassed:esc(v.main+' '+v.unit)}</div><div class="pt">${dateLine(tmp,c)}</div></div>`;
 }
 function saveEditor(){
   readEditor();
-  if(!draft.title){toast('Lütfen bir başlık gir');$('#fTitle').focus();return}
-  if(!$('#fDate').value){toast('Lütfen bir tarih seç');return}
+  if(!draft.title){toast(S.titleErr);$('#fTitle').focus();return}
+  if(!$('#fDate').value){toast(S.dateErr);return}
   if(draft.mode==='up'){draft.repeat='none';draft.reminders=[]}
   if(draft.reminders.length)askNotify();
-  if(draft.id){const i=state.events.findIndex(e=>e.id===draft.id);draft.fired={};state.events[i]=draft;toast('Kaydedildi')}
-  else{draft.id=uid();draft.createdAt=Date.now();state.events.push(draft);toast('Sayaç oluşturuldu 🎉')}
+  if(draft.id){const i=state.events.findIndex(e=>e.id===draft.id);draft.fired={};state.events[i]=draft;toast(S.savedMsg)}
+  else{draft.id=uid();draft.createdAt=Date.now();state.events.push(draft);toast(S.createdMsg)}
   save();closeSheet();render();
 }
 
 /* ---------- Kategoriler ---------- */
 function openCats(){
-  openSheet(`<div class="grab"></div><div class="sh-h"><h2>Kategoriler</h2><button class="icon-btn" data-act="close">✕</button></div>
-    <div class="tot">${state.cats.map(c=>`<div><span>${esc(c.e)} ${esc(c.name)} <span style="color:var(--muted)">(${state.events.filter(e=>e.category===c.id).length})</span></span><button class="btn dng" style="padding:4px 10px" data-delcat="${c.id}">Sil</button></div>`).join('')||'<div><span>Henüz kategori yok</span></div>'}</div>
-    <div class="fld"><label for="cName">Yeni kategori</label><div class="row2" style="grid-template-columns:64px 1fr auto"><input class="inp" id="cEmoji" value="📁" maxlength="4" style="text-align:center"><input class="inp" id="cName" maxlength="24" placeholder="Örn. Okul"><button class="btn pri" id="cAdd">Ekle</button></div></div>`);
+  openSheet(`<div class="grab"></div><div class="sh-h"><h2>${S.catsTitle}</h2><button class="icon-btn" data-act="close">✕</button></div>
+    <div class="tot">${state.cats.map(c=>`<div><span>${esc(c.e)} ${esc(c.name)} <span style="color:var(--muted)">(${state.events.filter(e=>e.category===c.id).length})</span></span><button class="btn dng" style="padding:4px 10px" data-delcat="${c.id}">${S.delete}</button></div>`).join('')||`<div><span>${S.noCats}</span></div>`}</div>
+    <div class="fld"><label for="cName">${S.newCat}</label><div class="row2" style="grid-template-columns:64px 1fr auto"><input class="inp" id="cEmoji" value="📁" maxlength="4" style="text-align:center"><input class="inp" id="cName" maxlength="24" placeholder="${esc(S.catPh)}"><button class="btn pri" id="cAdd">${S.add}</button></div></div>`);
 }
 
 /* ---------- Sheet / menü / toast ---------- */
@@ -613,20 +658,20 @@ function act(a,id,anchor){
   const ev=byId(id);
   switch(a){
     case 'edit':closeMenu();openEditor(id);break;
-    case 'pin':ev.pinned=!ev.pinned;save();render();closeMenu();if($('#sheet').classList.contains('on'))openDetail(id);toast(ev.pinned?'Üste sabitlendi':'Sabit kaldırıldı');break;
-    case 'archive':ev.archived=!ev.archived;save();closeMenu();closeSheet();render();toast(ev.archived?'Arşivlendi':'Arşivden çıkarıldı','Geri al',()=>{ev.archived=!ev.archived;save();render()});break;
-    case 'dup':{const c=JSON.parse(JSON.stringify(ev));c.id=uid();c.title+=' (kopya)';c.createdAt=Date.now();c.fired={};c.pinned=false;state.events.push(c);save();render();closeMenu();toast('Kopyalandı');break}
+    case 'pin':ev.pinned=!ev.pinned;save();render();closeMenu();if($('#sheet').classList.contains('on'))openDetail(id);toast(ev.pinned?S.pinned:S.unpinned);break;
+    case 'archive':ev.archived=!ev.archived;save();closeMenu();closeSheet();render();toast(ev.archived?S.archived:S.unarchived,S.undo,()=>{ev.archived=!ev.archived;save();render()});break;
+    case 'dup':{const c=JSON.parse(JSON.stringify(ev));c.id=uid();c.title+=S.copySuffix;c.createdAt=Date.now();c.fired={};c.pinned=false;state.events.push(c);save();render();closeMenu();toast(S.duplicated);break}
     case 'share':shareEv(ev);closeMenu();break;
     case 'delete':{const i=state.events.indexOf(ev);state.events.splice(i,1);lastDeleted={ev,i};save();closeMenu();closeSheet();render();
-      toast(`“${ev.title}” silindi`,'Geri al',()=>{state.events.splice(lastDeleted.i,0,lastDeleted.ev);save();render()});break}
+      toast(F.deleted(ev.title),S.undo,()=>{state.events.splice(lastDeleted.i,0,lastDeleted.ev);save();render()});break}
     case 'close':closeSheet();break;
   }
 }
 async function shareEv(ev){
   const c=compute(ev),v=fmtValue(c,'smart');
-  const txt=c.dir==='done'?`${ev.emoji} ${ev.title} — tamamlandı (${fmtDate(c.target)})`:`${ev.emoji} ${ev.title} — ${v.main} ${c.dir==='up'?'geçti':'kaldı'} (${fmtDate(c.target)})`;
+  const txt=c.dir==='done'?`${ev.emoji} ${ev.title} — ${S.shareDone} (${fmtDate(c.target)})`:`${ev.emoji} ${ev.title} — ${v.main} ${c.dir==='up'?S.sharePassed:S.shareLeft} (${fmtDate(c.target)})`;
   const link=SHARE_BASE+'#s='+encodeShare(ev),full=txt+'\n'+link;
-  try{if(navigator.share){await navigator.share({title:ev.title,text:txt,url:link});return}await navigator.clipboard.writeText(full);toast('Bağlantı panoya kopyalandı')}catch(e){if(e&&e.name==='AbortError')return;toast(full)}
+  try{if(navigator.share){await navigator.share({title:ev.title,text:txt,url:link});return}await navigator.clipboard.writeText(full);toast(S.linkCopiedClip)}catch(e){if(e&&e.name==='AbortError')return;toast(full)}
 }
 
 /* ---------- Simgeler ---------- */
@@ -645,31 +690,31 @@ function avatarHtml(p,cls=''){
 function renderMe(){
   const p=profile(),act=state.events.filter(e=>!e.archived).length;
   $('#bMe').innerHTML=p.name.trim()
-    ?`${avatarHtml(p)}<span class="tx"><b>Merhaba, ${esc(p.name.trim())} 👋</b><small>${p.bio?esc(p.bio):`${act} aktif sayaç`}</small></span>`
-    :`${avatarHtml(p)}<span class="tx"><b>Profilini oluştur</b><small>Ad ve fotoğraf ekle</small></span><span class="chev">›</span>`;
+    ?`${avatarHtml(p)}<span class="tx"><b>${esc(F.greeting(p.name.trim()))}</b><small>${p.bio?esc(p.bio):F.activeCount(act)}</small></span>`
+    :`${avatarHtml(p)}<span class="tx"><b>${S.createProfile}</b><small>${S.createProfileHint}</small></span><span class="chev">›</span>`;
 }
 let pdraft=null;
 function openProfile(){pdraft=profile();drawProfile()}
 function drawProfile(){
   const p=pdraft,act=state.events.filter(e=>!e.archived);
   openSheet(`<div class="grab"></div>
-    <div class="sh-h"><h2>Profilim</h2></div>
+    <div class="sh-h"><h2>${S.profileTitle}</h2></div>
     <div class="pf-top">
-      <div class="pf-ph">${avatarHtml(p,'xl')}<button class="cam" id="pPhoto" title="Fotoğraf seç">📷</button></div>
-      <div class="pf-links"><button id="pPhoto2">${p.photo?'Fotoğrafı değiştir':'Fotoğraf ekle'}</button>${p.photo?'<button class="dng" id="pRemove">Kaldır</button>':''}</div>
+      <div class="pf-ph">${avatarHtml(p,'xl')}<button class="cam" id="pPhoto" title="${S.pickPhoto}">📷</button></div>
+      <div class="pf-links"><button id="pPhoto2">${p.photo?S.changePhoto:S.addPhoto}</button>${p.photo?`<button class="dng" id="pRemove">${S.remove}</button>`:''}</div>
     </div>
-    <div class="fld"><label for="pName">Adın</label><input class="inp" id="pName" maxlength="24" placeholder="Örn. Kaan" value="${esc(p.name)}"></div>
-    <div class="fld"><label for="pBio">Hakkımda</label><input class="inp" id="pBio" maxlength="60" placeholder="Örn. Tatile geri sayıyorum ✈️" value="${esc(p.bio)}"></div>
-    <div class="fld"><label>Paylaşım simgesi</label><div class="emojis">${AVATARS.map(e=>`<button data-pemoji="${e}" class="${e===p.emoji?'on':''}">${e}</button>`).join('')}</div>
-      <div class="hint">Paylaştığın sayaçlarda adının yanında bu simge görünür.</div></div>
-    <div class="fld"><label>Çerçeve rengi</label><div class="swatches">${COLORS.map(c=>`<button class="sw ${c===p.color?'on':''}" style="--c:${c}" data-pcolor="${c}" title="${c}"></button>`).join('')}</div></div>
+    <div class="fld"><label for="pName">${S.nameLabel}</label><input class="inp" id="pName" maxlength="24" placeholder="${esc(S.namePh)}" value="${esc(p.name)}"></div>
+    <div class="fld"><label for="pBio">${S.bioLabel}</label><input class="inp" id="pBio" maxlength="60" placeholder="${esc(S.bioPh)}" value="${esc(p.bio)}"></div>
+    <div class="fld"><label>${S.shareIcon}</label><div class="emojis">${AVATARS.map(e=>`<button data-pemoji="${e}" class="${e===p.emoji?'on':''}">${e}</button>`).join('')}</div>
+      <div class="hint">${S.shareIconHint}</div></div>
+    <div class="fld"><label>${S.frameColor}</label><div class="swatches">${COLORS.map(c=>`<button class="sw ${c===p.color?'on':''}" style="--c:${c}" data-pcolor="${c}" title="${c}"></button>`).join('')}</div></div>
     <div class="pf-stats">
-      <div><b>${act.length}</b><span>aktif sayaç</span></div>
-      <div><b>${act.filter(e=>e.sharedBy).length}</b><span>arkadaştan gelen</span></div>
-      <div><b>${act.filter(e=>e.mode==='up').length}</b><span>ileri sayım</span></div>
+      <div><b>${act.length}</b><span>${S.statActive}</span></div>
+      <div><b>${act.filter(e=>e.sharedBy).length}</b><span>${S.fromFriends}</span></div>
+      <div><b>${act.filter(e=>e.mode==='up').length}</b><span>${S.statUp}</span></div>
     </div>
-    <div class="hint" style="margin-top:12px">🔒 Bilgilerin yalnızca bu cihazda saklanır. Paylaştığın sayaçlarda adın ve simgen görünür; fotoğrafın gönderilmez.</div>
-    <div class="btns"><button class="btn" data-act="close">Vazgeç</button><button class="btn pri" id="pSave">Kaydet</button></div>`);
+    <div class="hint" style="margin-top:12px">${S.privacy}</div>
+    <div class="btns"><button class="btn" data-act="close">${S.cancel}</button><button class="btn pri" id="pSave">${S.save}</button></div>`);
 }
 function readProfile(){if(!pdraft)return;pdraft.name=$('#pName').value;pdraft.bio=$('#pBio').value}
 async function pickPhoto(file){
@@ -678,7 +723,7 @@ async function pickPhoto(file){
     const cv=document.createElement('canvas');cv.width=cv.height=S;
     cv.getContext('2d').drawImage(img,(img.width-k)/2,(img.height-k)/2,k,k,0,0,S,S);
     readProfile();pdraft.photo=cv.toDataURL('image/jpeg',.85);drawProfile();
-  }catch(e){toast('Fotoğraf okunamadı')}
+  }catch(e){toast(S.photoFail)}
 }
 $('#photoIn').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f&&pdraft)pickPhoto(f)};
 
@@ -709,75 +754,81 @@ function clearShareHash(){if(location.hash.startsWith('#s='))history.replaceStat
 function checkIncoming(){
   const m=location.hash.match(/^#s=([A-Za-z0-9_\-]+)/);if(!m)return;
   incoming=decodeShare(m[1]);
-  if(!incoming){clearShareHash();toast('Bu bağlantı açılamadı');return}
+  if(!incoming){clearShareHash();toast(S.linkFail);return}
   const ev=incoming.ev,by=incoming.by,c=compute(ev);
   const have=state.events.some(x=>x.title===ev.title&&x.date===ev.date);
   const android=/Android/i.test(navigator.userAgent);
   openSheet(`<div style="--c:${by?by.c:ev.color}">
     <div class="grab"></div>
     <div class="det-top">${by?`<div class="shr-av">${esc(by.e)}</div>`:'<div class="emo">📨</div>'}
-      <h2>${by?esc(by.n)+' seninle bir sayaç paylaştı':'Sana bir sayaç paylaşıldı'}</h2></div>
+      <h2>${by?esc(F.receivedFrom(by.n)):S.receivedAnon}</h2></div>
     <div class="shr-card" style="--c:${ev.color}">
       <div data-live="${ev.id}" data-kind="m" data-dir="${c.dir}">${cardLive(ev,c,'m')}</div>
       <div><h3>${esc(ev.emoji+' '+ev.title)}</h3><p>${dateLine(ev,c)}</p><p>${MODES[ev.mode]}${ev.repeat!=='none'&&ev.mode!=='up'?' · 🔁 '+REPEATS[ev.repeat]:''}</p></div>
     </div>
-    ${ev.note?`<div class="sec"><span class="lbl">Not</span><div class="note">${esc(ev.note)}</div></div>`:''}
-    ${have?'<p style="text-align:center;color:var(--muted);font-size:13px;margin:12px 0 0">Bu sayaç zaten listende var.</p>':''}
+    ${ev.note?`<div class="sec"><span class="lbl">${S.note}</span><div class="note">${esc(ev.note)}</div></div>`:''}
+    ${have?'<p style="text-align:center;color:var(--muted);font-size:13px;margin:12px 0 0">${S.alreadyHave}</p>':''}
     <div class="btns col">
-      ${android?`<a class="btn pri" href="intent://s?d=${incoming.payload}#Intent;scheme=zamansayaci;package=${APP_PKG};end">📱 Zaman Sayacı uygulamasında aç</a>`:''}
-      <button class="btn ${android?'':'pri'}" id="shAdd">${have?'Yine de bu tarayıcıda listeme ekle':'Bu tarayıcıda listeme ekle'}</button>
-      <button class="btn" id="shNo">Vazgeç</button>
+      ${android?`<a class="btn pri" href="intent://s?d=${incoming.payload}#Intent;scheme=zamansayaci;package=${APP_PKG};end">${S.openInApp}</a>`:''}
+      <button class="btn ${android?'':'pri'}" id="shAdd">${have?S.addHereAnyway:S.addHere}</button>
+      <button class="btn" id="shNo">${S.cancel}</button>
     </div></div>`);
 }
 window.addEventListener('hashchange',checkIncoming);
 function cardMenu(id,anchor){
   const ev=byId(id);
-  openMenu(`<button data-act="edit" data-id="${id}">✏️ Düzenle</button>
-    <button data-act="pin" data-id="${id}">📌 ${ev.pinned?'Sabiti kaldır':'Üste sabitle'}</button>
-    <button data-act="dup" data-id="${id}">📄 Çoğalt</button>
-    <button data-act="share" data-id="${id}">📤 Paylaş</button>
-    <button data-act="archive" data-id="${id}">🗄️ ${ev.archived?'Arşivden çıkar':'Arşivle'}</button><hr>
-    <button class="dng" data-act="delete" data-id="${id}">🗑️ Sil</button>`,anchor);
+  openMenu(`<button data-act="edit" data-id="${id}">${S.cmEdit}</button>
+    <button data-act="pin" data-id="${id}">${ev.pinned?S.cmUnpin:S.cmPin}</button>
+    <button data-act="dup" data-id="${id}">${S.cmDup}</button>
+    <button data-act="share" data-id="${id}">${S.cmShare}</button>
+    <button data-act="archive" data-id="${id}">${ev.archived?S.cmUnarchive:S.cmArchive}</button><hr>
+    <button class="dng" data-act="delete" data-id="${id}">${S.cmDelete}</button>`,anchor);
 }
 function mainMenu(anchor){
   const s=state.settings,ck=(a,b)=>a===b?'✓':'<span style="width:14px;display:inline-block"></span>';
-  openMenu(`<div class="sub">Sırala</div>
-    <button data-sort="soon">${ck(s.sort,'soon')} En yakın tarih</button>
-    <button data-sort="name">${ck(s.sort,'name')} Ada göre</button>
-    <button data-sort="created">${ck(s.sort,'created')} En yeni eklenen</button><hr>
-    <div class="sub">Tema</div>
-    <button data-theme="system">${ck(s.theme,'system')} Sistem</button>
-    <button data-theme="light">${ck(s.theme,'light')} Açık</button>
-    <button data-theme="dark">${ck(s.theme,'dark')} Koyu</button><hr>
-    <button data-m="profile">👤 Profilim</button>
-    <button data-m="cats">🏷️ Kategorileri yönet</button>
-    <button data-m="notify">🔔 Bildirim izni</button>
-    <button data-m="export">💾 Yedeği dışa aktar</button>
-    <button data-m="import">📂 Yedeği içe aktar</button>
-    <button data-m="reset" class="dng">↺ Örnek verilere sıfırla</button>`,anchor);
+  const sl=(s.lang&&s.lang!=='system')?I18N[s.lang].native:S.systemLanguage;
+  openMenu(`<div class="sub">${S.sortHeader}</div>
+    ${['soon','name','created'].map((k,i)=>`<button data-sort="${k}">${ck(s.sort,k)} ${S.sorts[i]}</button>`).join('')}<hr>
+    <div class="sub">${S.themeHeader}</div>
+    ${['system','light','dark'].map((k,i)=>`<button data-theme="${k}">${ck(s.theme,k)} ${S.themes[i]}</button>`).join('')}<hr>
+    <button data-m="lang">${S.menuLanguage}: ${esc(sl)}</button>
+    <button data-m="profile">${S.menuProfile}</button>
+    <button data-m="cats">${S.menuCats}</button>
+    <button data-m="notify">${S.menuNotif}</button>
+    <button data-m="export">${S.menuExport}</button>
+    <button data-m="import">${S.menuImport}</button>
+    <button data-m="reset" class="dng">${S.menuReset}</button>`,anchor);
+}
+function openLang(){
+  const cur=state.settings.lang||'system';
+  openSheet(`<div class="grab"></div><div class="sh-h"><h2>${S.languageTitle}</h2><button class="icon-btn" data-act="close">✕</button></div>
+    <div class="tot">${[['system','🌐 '+S.systemLanguage],...LANGS.map(l=>[l,I18N[l].native])].map(([k,l])=>
+      `<div style="cursor:pointer" data-lang="${k}"><span style="${k===cur?'font-weight:700':''}">${esc(l)}</span><b style="color:var(--accent)">${k===cur?'✓':''}</b></div>`).join('')}</div>`);
 }
 function askNotify(){
-  if(!('Notification' in window)){toast('Bu tarayıcı bildirimleri desteklemiyor');return}
-  if(Notification.permission==='default')Notification.requestPermission().then(p=>toast(p==='granted'?'Bildirimler açık':'Bildirim izni verilmedi'));
-  else if(Notification.permission==='granted')toast('Bildirimler zaten açık');
-  else toast('Bildirimler tarayıcı ayarlarından engellenmiş');
+  if(!('Notification' in window)){toast(S.noNotif);return}
+  if(Notification.permission==='default')Notification.requestPermission().then(p=>toast(p==='granted'?S.notifOn:S.notifDenied));
+  else if(Notification.permission==='granted')toast(S.notifAlready);
+  else toast(S.notifBlocked);
 }
 function exportData(){
   const blob=new Blob([JSON.stringify({app:'zaman-sayaci',version:1,exportedAt:new Date().toISOString(),cats:state.cats,events:state.events},null,2)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`zaman-sayaci-yedek-${toLocalStr(new Date()).slice(0,10)}.json`;a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('Yedek indirildi');
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast(S.backupDownloaded);
 }
 $('#fileIn').addEventListener('change',async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
   try{const d=JSON.parse(await f.text());if(!Array.isArray(d.events))throw 0;
-    if(!confirm(`${d.events.length} sayaç içe aktarılacak ve mevcut veriler değiştirilecek. Devam edilsin mi?`))return;
+    if(!confirm(F.importConfirm(d.events.length)))return;
     state.events=d.events.map(x=>Object.assign({fired:{},reminders:[],archived:false,pinned:false,note:'',format:'smart',repeat:'none',mode:'down',createdAt:Date.now()},x));
-    if(Array.isArray(d.cats))state.cats=d.cats;state.settings.filter='all';save();render();toast('Yedek yüklendi');
-  }catch(err){toast('Geçersiz yedek dosyası')}
+    if(Array.isArray(d.cats))state.cats=d.cats;state.settings.filter='all';save();render();toast(S.backupLoaded);
+  }catch(err){toast(S.invalidBackup)}
 });
 
 /* ---------- Olay dinleyicileri ---------- */
 document.addEventListener('click',e=>{
+  const lg=e.target.closest('[data-lang]');
+  if(lg){state.settings.lang=lg.dataset.lang;save();applyLang();closeSheet();render();return}
   const t=e.target.closest('button,[data-open],.card');
   if(!e.target.closest('#menu')&&!e.target.closest('[data-menu]')&&!e.target.closest('#bMenu'))closeMenu();
   if(!t)return;
@@ -787,8 +838,8 @@ document.addEventListener('click',e=>{
   if(d.f){state.settings.filter=d.f;save();render();return}
   if(d.sort){state.settings.sort=d.sort;save();closeMenu();render();return}
   if(d.theme){state.settings.theme=d.theme;save();closeMenu();render();return}
-  if(d.m){closeMenu();({profile:openProfile,cats:openCats,notify:askNotify,export:exportData,import:()=>$('#fileIn').click(),
-    reset:()=>{if(confirm('Tüm sayaçlar silinip örnek veriler yüklenecek. Emin misin?')){state=seed();save();render();toast('Sıfırlandı')}}})[d.m]();return}
+  if(d.m){closeMenu();({lang:openLang,profile:openProfile,cats:openCats,notify:askNotify,export:exportData,import:()=>$('#fileIn').click(),
+    reset:()=>{if(confirm(S.resetText)){state=seed();save();render();toast(S.resetDone)}}})[d.m]();return}
   if(d.open){openDetail(d.open);return}
   if(t.classList.contains('card')){openDetail(d.id);return}
   /* Düzenleyici */
@@ -806,7 +857,7 @@ document.addEventListener('click',e=>{
       syncEditor();return}
   }
   if(t.id==='fSave'){saveEditor();return}
-  if(d.delcat){const c=catOf(d.delcat);if(confirm(`“${c.name}” kategorisi silinsin mi? Sayaçlar silinmez, kategorisiz olur.`)){state.cats=state.cats.filter(x=>x.id!==d.delcat);
+  if(d.delcat){const c=catOf(d.delcat);if(confirm(F.delCat(c.name))){state.cats=state.cats.filter(x=>x.id!==d.delcat);
     state.events.forEach(e=>{if(e.category===d.delcat)e.category=''});if(state.settings.filter===d.delcat)state.settings.filter='all';save();render();openCats()}return}
   if(t.id==='bMe'){openProfile();return}
   if(pdraft){
@@ -815,11 +866,11 @@ document.addEventListener('click',e=>{
     if(d.pemoji){readProfile();pdraft.emoji=d.pemoji;drawProfile();return}
     if(d.pcolor){readProfile();pdraft.color=d.pcolor;drawProfile();return}
     if(t.id==='pSave'){readProfile();pdraft.name=pdraft.name.trim();pdraft.bio=pdraft.bio.trim();state.profile=pdraft;
-      save();closeSheet();render();toast(state.profile.name?'Profil kaydedildi':'Profil temizlendi');return}
+      save();closeSheet();render();toast(state.profile.name?S.profileSaved:S.profileCleared);return}
   }
-  if(t.id==='shAdd'&&incoming){const ev=incoming.ev;incoming=null;state.events.push(ev);state.settings.filter='all';save();clearShareHash();render();openDetail(ev.id);toast(`“${ev.title}” listene eklendi 🎉`);confetti();return}
+  if(t.id==='shAdd'&&incoming){const ev=incoming.ev;incoming=null;state.events.push(ev);state.settings.filter='all';save();clearShareHash();render();openDetail(ev.id);toast(F.added(ev.title));confetti();return}
   if(t.id==='shNo'){incoming=null;clearShareHash();closeSheet();return}
-  if(t.id==='cAdd'){const n=$('#cName').value.trim();if(!n){toast('Kategori adı gir');return}state.cats.push({id:uid(),name:n,e:$('#cEmoji').value.trim()||'📁'});save();render();openCats();return}
+  if(t.id==='cAdd'){const n=$('#cName').value.trim();if(!n){toast(S.catErr);return}state.cats.push({id:uid(),name:n,e:$('#cEmoji').value.trim()||'📁'});save();render();openCats();return}
 });
 document.addEventListener('input',e=>{if(draft&&e.target.closest('#sheet'))updatePreview();if(e.target.id==='q')render()});
 document.addEventListener('change',e=>{if(draft&&e.target.closest('#sheet'))updatePreview()});
@@ -841,7 +892,7 @@ function checkReminders(now){
       const at=T.getTime()-r*6e4,key=T.getTime()+'_'+r;ev.fired=ev.fired||{};
       if(now>=at&&now-at<5*6e4&&!ev.fired[key]){
         ev.fired[key]=1;changed=true;
-        const lbl=r===0?'Zamanı geldi!':`${REMINDERS.find(x=>x[0]===r)?.[1]||r+' dk önce'} hatırlatması`;
+        const lbl=r===0?S.notifNow:`${S.reminder}: ${REMINDERS.find(x=>x[0]===r)?.[1]||r}`;
         toast(`${ev.emoji} ${ev.title} — ${lbl}`);
         if(r===0)confetti();
         try{if('Notification' in window&&Notification.permission==='granted')new Notification(`${ev.emoji} ${ev.title}`,{body:lbl})}catch(e){}
