@@ -729,7 +729,7 @@ $('#photoIn').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f&&pdr
 
 /* ---------- Bağlantıyla paylaşım (Android uygulamasıyla aynı biçim) ---------- */
 const SHARE_BASE='https://kaanfirat34.github.io/zaman-sayaci/';
-const APP_PKG='io.github.kaanfirat34.zamansayaci';
+const APP_PKG='com.turquoisestudio.zamansayaci';
 const b64u=bytes=>btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 function encodeShare(ev){
   const o={v:1,t:ev.title,m:ev.mode,d:ev.date,c:ev.color,e:ev.emoji};
